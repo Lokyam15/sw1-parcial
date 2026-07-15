@@ -1,0 +1,455 @@
+<div class="w-full h-full bg-[#0a0a0a] text-white flex flex-col overflow-y-auto" *ngIf="isSelectionMode">
+  <div class="p-8 max-w-7xl mx-auto w-full">
+    <h1 class="text-3xl font-black text-emerald-500 mb-2">Editor de Políticas</h1>
+    <p class="text-neutral-400 mb-8">Selecciona un diagrama de flujo para diseñar</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let p of policies"
+        class="relative bg-[#101010] border border-[#262626] rounded-xl p-6 cursor-pointer hover:border-emerald-500/50 hover:bg-[#151515] transition-all group shadow-lg"
+        (click)="selectPolicy(p)">
+
+        <!-- Botón Eliminar Política -->
+        <button (click)="deletePolicy($event, p.id!)"
+          class="absolute top-4 right-4 text-neutral-600 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all z-10"
+          title="Eliminar Política">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6">
+            </path>
+          </svg>
+        </button>
+
+        <h2 class="text-xl font-bold mb-2 group-hover:text-emerald-500 transition-colors pr-6">{{ p.name }}</h2>
+        <p class="text-neutral-500 text-sm line-clamp-3">{{ p.description || 'Sin descripción' }}</p>
+      </div>
+
+      <!-- Placeholder Si no hay politicas -->
+      <div *ngIf="policies.length === 0"
+        class="col-span-full py-12 text-center text-neutral-600 border border-dashed border-neutral-800 rounded-xl">
+        No hay políticas creadas en la base de datos.
+      </div>
+
+      <!-- Tarjeta Crear Nueva Política -->
+      <div
+        class="bg-[#0a0a0a] border-2 border-dashed border-[#262626] rounded-xl p-6 cursor-pointer hover:border-emerald-500 hover:text-emerald-500 hover:bg-[#151515] transition-all flex flex-col items-center justify-center min-h-[140px]"
+        (click)="createNewPolicy()">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" class="mb-2" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+        <h2 class="text-lg font-bold">Crear Política</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="flex-1 flex flex-col overflow-hidden w-full h-full bg-[#0a0a0a] text-white" *ngIf="!isSelectionMode">
+
+<header
+  class="h-16 bg-[#0a0a0a] border-b border-[#262626] flex items-center justify-between px-4 md:px-6 shrink-0 z-50 shadow-md">
+  
+  <div class="flex items-center gap-2 md:gap-4 flex-1 min-w-0">
+    <button (click)="unselectPolicy()"
+      class="w-8 h-8 flex items-center justify-center rounded bg-neutral-900 border border-neutral-800 hover:bg-neutral-800 text-neutral-400 transition-colors shrink-0">
+      ‹
+    </button>
+    
+    <div id="tour-policy-info" class="flex flex-col gap-0 min-w-0 w-auto max-w-[120px] md:max-w-[200px]">
+      <input [(ngModel)]="selectedPolicy!.name" 
+        placeholder="Nombre"
+        class="bg-transparent border-none text-emerald-500 font-black text-xs md:text-sm outline-none placeholder:text-neutral-700 w-full truncate" />
+      <input [(ngModel)]="selectedPolicy!.description" 
+        placeholder="Descripción..."
+        class="hidden md:block bg-transparent border-none text-neutral-500 text-[10px] outline-none placeholder:text-neutral-800 w-full truncate" />
+    </div>
+
+    <button id="tour-requirements" (click)="openGlobalRequirements()"
+      class="p-2 md:px-4 md:py-2 border border-blue-500/30 text-blue-400 text-[10px] font-bold uppercase tracking-widest rounded-lg hover:bg-blue-500/10 transition-all flex items-center gap-2 shrink-0">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span class="hidden lg:inline">Requisitos del Trámite</span>
+    </button>
+  </div>
+
+  <div class="flex gap-2 md:gap-4 items-center ml-2">
+    
+    <div class="flex pr-2 md:pr-4 border-r border-neutral-800 mr-1 md:mr-2 h-8 items-center shrink-0">
+      <div *ngFor="let user of activeUsers"
+        class="w-6 h-6 md:w-8 md:h-8 rounded-full border border-[#0a0a0a] flex items-center justify-center font-bold text-[10px] md:text-xs text-white -ml-2 shadow uppercase first:ml-0"
+        [style.backgroundColor]="userColors[user] || '#6366f1'" 
+        [title]="user">
+        {{ user.charAt(0) }}
+      </div>
+    </div>
+
+    
+    <button (click)="startVisualTour('admin_basics')" class="bg-red-500 text-white px-4 py-2 rounded text-xs ml-2">
+      Probar Tour
+    </button>
+
+
+    <button id="tour-copilot" (click)="toggleCopilot()"
+      [class.bg-purple-600]="isCopilotOpen" 
+      [class.bg-[#1a1a1a]]="!isCopilotOpen"
+      class="text-white p-2 md:px-4 md:py-2 rounded-lg text-xs font-black flex items-center gap-2 border border-purple-500/30 transition-all shadow-[0_0_10px_rgba(168,85,247,0.2)] shrink-0">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+      </svg>
+      <span class="hidden md:inline font-black">AI COPILOT</span>
+    </button>
+    
+    <button id="tour-publish" (click)="togglePublish()"
+      [ngClass]="selectedPolicy?.status ? 
+        'bg-emerald-500 text-black' : 
+        'bg-neutral-800 text-white border border-neutral-700'"
+      class="px-3 py-2 md:px-6 md:py-2 rounded-lg text-[10px] md:text-xs font-black uppercase tracking-wider transition-all shrink-0 flex items-center gap-1">
+      
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path *ngIf="selectedPolicy?.status" d="M20 6L9 17l-5-5"/>
+        <path *ngIf="!selectedPolicy?.status" d="M12 19V5M5 12l7-7 7 7"/>
+      </svg>
+
+      <span class="hidden sm:inline">{{ selectedPolicy?.status ? 'Publicado' : 'Publicar' }}</span>
+      <span class="sm:hidden">{{ selectedPolicy?.status ? 'OK' : 'Subir' }}</span>
+    </button>
+  </div>
+</header>
+
+  <div class="flex-1 flex overflow-hidden relative">
+    <main id="canvas-container" class="relative flex-1 overflow-hidden" (dragover)="onDragOver($event)"
+      (drop)="onDrop($event)">
+      <!-- El contenedor se inyecta dinámicamente usando ViewChild set -->
+      <div #paperContainer id="paper-container" class="w-full h-full outline-none"></div>
+
+      <!-- RASTREADORES DE CURSOR (TIEMPO REAL) -->
+      <div *ngFor="let cursor of otherCursors | keyvalue"
+        class="absolute top-0 left-0 pointer-events-none z-[100] transition-all duration-75 ease-linear"
+        [style.transform]="'translate(' + cursor.value.x + 'px, ' + cursor.value.y + 'px)'">
+        <!-- SVG estilo Flecha de Figma -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="drop-shadow-md">
+          <path d="M5.65376 12.3673H5.46026L5.31717 12.4976L0.500002 16.8829L0.500002 1.19841L11.7841 12.3673H5.65376Z"
+            [attr.fill]="cursor.value.color" stroke="white" stroke-width="1.5" />
+        </svg>
+        <div class="text-[10px] px-2 py-0.5 rounded text-white font-bold inline-block shadow mt-1 whitespace-nowrap"
+          [style.backgroundColor]="cursor.value.color">
+          {{ cursor.key }}
+        </div>
+      </div>
+
+      <div *ngFor="let lock of getLockedNodesArray()"
+        class="absolute top-0 left-0 pointer-events-none z-[90] transition-all duration-75 ease-linear flex flex-col items-center"
+        [style.transform]="lock.transform">
+        <div
+          class="bg-red-500 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow flex items-center gap-1 -mt-6 border border-red-400"
+          style="box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          {{ lock.user }}
+        </div>
+      </div>
+
+      <div *ngIf="selectedPolicy?.status" 
+         class="absolute top-4 left-1/2 -translate-x-1/2 z-[110] bg-amber-500/20 border border-amber-500/50 text-amber-500 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest backdrop-blur-sm">
+      ⚠️ Modo Solo Lectura (Despúblique para editar)
+      </div>
+
+      <div #paperContainer id="paper-container" class="w-full h-full outline-none"></div>
+
+
+    </main>
+
+
+
+
+
+
+
+    <div *ngIf="propertiesForm" class="shrink-0 w-80 h-full bg-[#080808] border-l border-[#262626] flex flex-col z-50">
+      <div class="h-16 flex items-center justify-between px-6 border-b border-[#262626] shrink-0 bg-[#0a0a0a]">
+        <h2 class="font-bold text-white uppercase text-[10px] tracking-wider flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 block"></span>
+          Configurar {{ propertiesForm.type | uppercase }}
+        </h2>
+        <button (click)="closePropertiesPanel()"
+          class="text-neutral-500 hover:text-red-500 font-bold transition-colors">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-6 
+                  [&::-webkit-scrollbar]:w-2
+                  [&::-webkit-scrollbar-track]:bg-[#0a0a0a]
+                  [&::-webkit-scrollbar-thumb]:bg-slate-700
+                  [&::-webkit-scrollbar-thumb]:rounded-full
+                  hover:[&::-webkit-scrollbar-thumb]:bg-emerald-500/50">
+
+        <div>
+          <label class="block text-[10px] uppercase text-emerald-500 mb-2 font-bold tracking-widest">Etiqueta del
+            Nodo</label>
+          <input [(ngModel)]="propertiesForm.title" type="text"
+            class="w-full bg-[#141414] border border-neutral-800 rounded-lg px-4 py-2 text-sm text-white focus:border-emerald-500 outline-none" />
+        </div>
+
+        <ng-container *ngIf="propertiesForm.type === 'action' || propertiesForm.type === 'actividad'">
+          <div class="space-y-3 pt-4 border-t border-neutral-900">
+            <label class="block text-[10px] uppercase text-emerald-500 mb-3 font-bold tracking-widest">Evidencias
+              Requeridas</label>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button *ngFor="let req of ['document', 'photo', 'video', 'audio']"
+                (click)="propertiesForm.requirements && (propertiesForm.requirements[req] = !propertiesForm.requirements[req])"
+                [class.border-emerald-500]="propertiesForm.requirements?.[req]"
+                [class.bg-emerald-500/10]="propertiesForm.requirements?.[req]"
+                class="flex items-center justify-between px-3 py-2 bg-[#141414] border border-neutral-800 rounded-lg text-[9px] uppercase font-bold transition-all">
+                {{ req }}
+                <div class="w-1.5 h-1.5 rounded-full" [class.bg-emerald-500]="propertiesForm.requirements?.[req]"
+                  [class.bg-neutral-700]="!propertiesForm.requirements?.[req]">
+                </div>
+              </button>
+            </div>
+
+
+
+<div class="space-y-3 mt-4" *ngIf="propertiesForm.requirements">
+  <div *ngFor="let req of ['document','photo','video','audio']">
+    <div *ngIf="propertiesForm.requirements[req]"
+         class="p-3 bg-[#111111] border border-neutral-800 rounded-lg border-l-4 border-l-emerald-500 mb-3">
+
+      <div class="flex items-center justify-between mb-3 border-b border-neutral-900 pb-2">
+        <label class="text-[10px] uppercase text-emerald-400 font-black tracking-wider">
+          Seguridad para {{ req | uppercase }}
+        </label>
+      </div>
+
+      <details class="group mb-2 [&_summary::-webkit-details-marker]:hidden">
+        <summary class="flex items-center justify-between bg-[#161616] border border-neutral-800 rounded-lg px-3 py-2 cursor-pointer select-none hover:bg-[#1c1c1c] transition-colors">
+          <div class="flex items-center gap-2">
+            <span class="text-[9px] uppercase font-bold tracking-widest text-neutral-300">Departamentos</span>
+            <span class="bg-neutral-800 text-neutral-400 text-[8px] px-1.5 py-0.5 rounded-full font-bold">
+              {{ departamentos.length }}
+            </span>
+          </div>
+          <span class="text-neutral-500 group-open:rotate-180 transition-transform duration-200 text-xs">▼</span>
+        </summary>
+
+        <div class="mt-2 pl-1 space-y-1.5 max-h-48 overflow-y-auto pr-1
+                    [&::-webkit-scrollbar]:w-1
+                    [&::-webkit-scrollbar-track]:bg-transparent
+                    [&::-webkit-scrollbar-thumb]:bg-neutral-800
+                    [&::-webkit-scrollbar-thumb]:rounded-full">
+          <div *ngFor="let d of departamentos" class="flex items-center justify-between bg-[#0a0a0a] border border-neutral-900 rounded-lg px-3 py-1.5">
+            <span class="text-[10px] text-neutral-400 font-medium truncate max-w-[120px]">{{ d.name }}</span>
+
+            <div class="flex items-center gap-3">
+              <label class="text-[9px] text-neutral-500 flex items-center gap-1.5 cursor-pointer hover:text-emerald-400 transition-colors">
+                <input type="checkbox" [checked]="checkFilePermission(req, 'dept', d.id, 'read')" (change)="toggleFilePermission(req, 'dept', d.id, 'read')" class="rounded border-neutral-800 text-emerald-500 focus:ring-0 bg-[#141414] w-3 h-3" />
+                Lectura
+              </label>
+              <label class="text-[9px] text-neutral-500 flex items-center gap-1.5 cursor-pointer hover:text-emerald-400 transition-colors">
+                <input type="checkbox" [checked]="checkFilePermission(req, 'dept', d.id, 'write')" (change)="toggleFilePermission(req, 'dept', d.id, 'write')" class="rounded border-neutral-800 text-emerald-500 focus:ring-0 bg-[#141414] w-3 h-3" />
+                Escritura
+              </label>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="group [&_summary::-webkit-details-marker]:hidden">
+        <summary class="flex items-center justify-between bg-[#161616] border border-neutral-800 rounded-lg px-3 py-2 cursor-pointer select-none hover:bg-[#1c1c1c] transition-colors">
+          <div class="flex items-center gap-2">
+            <span class="text-[9px] uppercase font-bold tracking-widest text-neutral-300">Usuarios</span>
+            <span class="bg-neutral-800 text-neutral-400 text-[8px] px-1.5 py-0.5 rounded-full font-bold">
+              {{ users.length }}
+            </span>
+          </div>
+          <span class="text-neutral-500 group-open:rotate-180 transition-transform duration-200 text-xs">▼</span>
+        </summary>
+
+        <div class="mt-2 pl-1 space-y-1.5 max-h-48 overflow-y-auto pr-1
+                    [&::-webkit-scrollbar]:w-1
+                    [&::-webkit-scrollbar-track]:bg-transparent
+                    [&::-webkit-scrollbar-thumb]:bg-neutral-800
+                    [&::-webkit-scrollbar-thumb]:rounded-full">
+          <div *ngFor="let u of users" class="flex items-center justify-between bg-[#0a0a0a] border border-neutral-900 rounded-lg px-3 py-1.5">
+            <span class="text-[10px] text-neutral-400 font-medium truncate max-w-[120px]">{{ u.name }}</span>
+
+            <div class="flex items-center gap-3">
+              <label class="text-[9px] text-neutral-500 flex items-center gap-1.5 cursor-pointer hover:text-emerald-400 transition-colors">
+                <input type="checkbox" [checked]="checkFilePermission(req, 'user', u.id, 'read')" (change)="toggleFilePermission(req, 'user', u.id, 'read')" class="rounded border-neutral-800 text-emerald-500 focus:ring-0 bg-[#141414] w-3 h-3" />
+                Lectura
+              </label>
+              <label class="text-[9px] text-neutral-500 flex items-center gap-1.5 cursor-pointer hover:text-emerald-400 transition-colors">
+                <input type="checkbox" [checked]="checkFilePermission(req, 'user', u.id, 'write')" (change)="toggleFilePermission(req, 'user', u.id, 'write')" class="rounded border-neutral-800 text-emerald-500 focus:ring-0 bg-[#141414] w-3 h-3" />
+                Escritura
+              </label>
+            </div>
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</div>
+
+            <div class="space-y-2 mt-3" *ngIf="propertiesForm.mediaLabels">
+              <ng-container *ngFor="let req of ['document', 'photo', 'video', 'audio']">
+                <div *ngIf="propertiesForm.requirements?.[req]"
+                  class="flex flex-col gap-1 p-2 bg-[#141414] border border-neutral-800 rounded-lg border-l-2 border-l-emerald-500">
+                  <label class="text-[9px] text-neutral-400 uppercase">Instrucción para {{ req }}</label>
+                  <input [(ngModel)]="propertiesForm.mediaLabels[req]" placeholder="Ej: Sube foto anverso de tu CI"
+                    class="w-full bg-[#0a0a0a] border border-neutral-800 rounded px-2 py-1.5 text-xs text-emerald-400 outline-none focus:border-emerald-500" />
+                </div>
+              </ng-container>
+            </div>
+
+          </div>
+
+          <div class="space-y-4 pt-4 border-t border-neutral-900">
+            <div class="flex justify-between items-center">
+              <label class="block text-[10px] uppercase text-emerald-500 font-bold tracking-widest">Campos de
+                Datos</label>
+              <button (click)="addCustomField()"
+                class="text-[9px] bg-emerald-500 text-black px-2 py-1 rounded font-black uppercase hover:bg-emerald-400">+
+                Add</button>
+            </div>
+            <div class="space-y-2">
+              <div *ngFor="let field of propertiesForm.customFields; let i = index"
+                class="bg-[#141414] border border-neutral-800 rounded-lg p-3 relative group">
+                <button (click)="removeCustomField(i)"
+                  class="absolute top-2 right-2 text-neutral-600 hover:text-red-500 text-xs">✕</button>
+                <input [(ngModel)]="field.label" placeholder="Etiqueta del campo"
+                  class="w-full bg-transparent text-xs text-white border-b border-neutral-800 mb-2 outline-none focus:border-emerald-500" />
+                <select [(ngModel)]="field.type"
+                  class="w-full bg-[#0a0a0a] border border-neutral-800 text-[10px] text-neutral-400 rounded px-1 py-1 outline-none">
+                  <option value="text">Texto</option>
+                  <option value="number">Número</option>
+                  <option value="date">Fecha</option>
+                  <option value="boolean">Booleano</option>
+                  <option value="select">Desplegable (Select)</option>
+                </select>
+                <div *ngIf="field.type === 'select'" class="mt-2 space-y-1">
+                  <label class="text-[8px] uppercase text-emerald-500/60 font-black tracking-tighter">
+                    Opciones (separadas por coma)
+                  </label>
+                  <input [(ngModel)]="field.rawOptions" (blur)="syncOptions(field)"
+                    placeholder="Ej: APROBAR, RECHAZAR, CORREGIR"
+                    class="w-full bg-[#080808] border border-neutral-800 rounded px-2 py-1.5 text-[10px] text-emerald-400 outline-none focus:border-emerald-500" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <div *ngIf="propertiesForm.type === 'if' || propertiesForm.type === 'decision'"
+          class="space-y-4 pt-4 border-t border-neutral-900">
+          <label class="block text-[10px] uppercase text-blue-400 font-bold tracking-widest">Lógica de
+            Bifurcación</label>
+          <p class="text-[10px] text-neutral-500 italic">Define la variable que determinará si el flujo sigue el camino
+            'Verdadero'.</p>
+
+          <div class="space-y-3">
+            <div>
+              <label class="text-[9px] text-neutral-400 uppercase">Variable a evaluar</label>
+              <input [(ngModel)]="propertiesForm.variable" placeholder="Ej: edad_usuario"
+                class="w-full bg-[#0a0a0a] border border-neutral-800 rounded px-3 py-2 text-xs text-white outline-none focus:border-blue-500" />
+            </div>
+            <div class="flex gap-2">
+              <select [(ngModel)]="propertiesForm.operador"
+                class="flex-1 bg-[#0a0a0a] border border-neutral-800 rounded px-2 py-2 text-xs text-white outline-none">
+                <option value="==">Igual a</option>
+                <option value=">">Mayor que</option>
+                <option value="<">Menor que</option>
+                <option value="contains">Contiene</option>
+              </select>
+              <input [(ngModel)]="propertiesForm.value" placeholder="Valor"
+                class="flex-1 bg-[#0a0a0a] border border-neutral-800 rounded px-3 py-2 text-xs text-white outline-none focus:border-blue-500" />
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="propertiesForm.type === 'fork' || propertiesForm.type === 'join'"
+          class="space-y-4 pt-4 border-t border-neutral-900">
+          <label class="block text-[10px] uppercase text-amber-500 font-bold tracking-widest">Sincronización
+            Paralela</label>
+          <div class="p-3 bg-amber-500/5 border border-amber-500/20 rounded-lg">
+            <p class="text-[10px] text-amber-200/70 leading-relaxed">
+              {{ propertiesForm.type === 'fork' ? 'Divide el flujo en múltiples hilos paralelos.' : 'Espera a que todos
+              los hilos entrantes finalicen para continuar.' }}
+            </p>
+          </div>
+        </div>
+
+
+        <div *ngIf="propertiesForm.type === 'merge'" class="space-y-6 pt-4 border-t border-neutral-900">
+          <div class="flex items-center gap-2">
+            <label class="block text-[10px] uppercase text-purple-400 font-bold tracking-widest">
+              Convergencia de Flujo
+            </label>
+          </div>
+
+          <div class="p-4 bg-purple-500/5 border border-purple-500/20 rounded-xl">
+            <p class="text-[10px] text-neutral-400 leading-relaxed">
+              Este nodo unifica los hilos de ejecución. El proceso continuará por la salida inferior independientemente
+              de qué puerto de entrada reciba la señal.
+            </p>
+          </div>
+
+          <div>
+            <label class="text-[9px] text-neutral-500 uppercase font-bold block mb-2">Modo de Operación</label>
+            <select [(ngModel)]="propertiesForm.mergeStrategy"
+              class="w-full bg-[#0a0a0a] border border-neutral-800 rounded px-3 py-2.5 text-xs text-white outline-none focus:border-purple-500 transition-colors">
+              <option value="first_come">Paso Directo (First Come)</option>
+              <option value="wait_any">Cualquier entrada dispara salida</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div class="pt-4 border-t border-neutral-900">
+          <label class="block text-[10px] uppercase text-white mb-2 font-bold tracking-widest">
+            {{ (propertiesForm.type === 'if' || propertiesForm.type === 'merge' || propertiesForm.type === 'decision') ?
+            'Condición de Salida' : 'Descripción / Notas' }}
+          </label>
+          <textarea [(ngModel)]="propertiesForm.description" rows="4"
+            class="w-full bg-[#141414] border border-neutral-800 rounded-lg px-4 py-3 text-xs text-neutral-300 outline-none focus:border-emerald-500 resize-none"></textarea>
+        </div>
+      </div>
+
+      <div class="p-6 border-t border-[#262626] bg-[#0a0a0a]">
+        <button (click)="applyProperties()"
+          class="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-black text-[10px] uppercase tracking-[2px] py-4 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+          Aplicar Cambios
+        </button>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+    <app-flow-sidebar [deptos]="departamentos" (dragStartNode)="handleDragStartNode($event)"
+      [class.w-80]="sidebarComponent?.isOpen" [class.w-0]="!sidebarComponent?.isOpen"
+      class="shrink-0 h-full bg-[#080808] border-l border-[#262626] transition-all duration-300 relative z-40"
+      #sidebarComponent>
+    </app-flow-sidebar>
+  </div>
+
+
+
+
+  
+    <app-ai-copilot *ngIf="isCopilotOpen"
+        [isAiTyping]="isAiTyping"
+        [chatMessages]="chatMessages"
+        (closePanel)="toggleCopilot()"
+        (sendMessage)="askCopilot($event)"
+        (applySuggestion)="applyAiSuggestion($event)">
+    </app-ai-copilot>
+    
+</div>

@@ -1,0 +1,102 @@
+<div class="min-h-screen bg-[#0a0a0a] flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-400">
+  
+  <nav class="w-full bg-[#141414]/90 backdrop-blur-md border-b border-slate-800/80 px-8 py-4 flex justify-between items-center z-40 sticky top-0">
+    <div class="flex items-center gap-2.5">
+      <div class="h-8 w-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-black text-lg tracking-wider shadow-md shadow-emerald-900/30">
+        V
+      </div>
+      <span class="text-white font-bold tracking-tight text-sm uppercase">Ventanilla <span class="text-emerald-500">Autónoma</span></span>
+    </div>
+    
+    <a [routerLink]="['/login']" 
+       class="px-4 py-2 border border-slate-700 bg-transparent text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white hover:border-slate-600 transition-all text-xs font-semibold uppercase tracking-wider flex items-center gap-2 cursor-pointer">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+        <polyline points="10 17 15 12 10 7"></polyline>
+        <line x1="15" y1="12" x2="3" y2="12"></line>
+      </svg>
+      Acceso Administrativo
+    </a>
+  </nav>
+
+  <div class="flex-1 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 py-10 px-6 sm:px-8">
+    
+    <div class="lg:col-span-5 flex flex-col justify-between bg-[#141414] border border-slate-800 p-6 sm:p-8 rounded-2xl shadow-xl h-fit lg:sticky lg:top-24">
+      <header class="text-left mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-4">
+          🤖 Inteligencia Artificial Adaptativa
+        </div>
+        <h1 class="text-3xl font-extrabold text-white tracking-tight sm:text-4xl bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+          Ventanilla Virtual Autónoma
+        </h1>
+        <p class="mt-3 text-xs text-slate-400 leading-relaxed">
+          ¡Bienvenido al ecosistema descentralizado de gestión universitaria! Redacte su necesidad en lenguaje natural en la consola de la derecha. Nuestro Agente NLP analizará el contexto e inicializará el workflow correspondiente de inmediato.
+        </p>
+      </header>
+
+      <div class="space-y-3 pt-4 border-t border-slate-800/60">
+        <label class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block">Sugerencias de prompts rápidos</label>
+        
+        <div class="p-3 bg-[#0a0a0a] border border-slate-800/80 rounded-xl hover:border-emerald-500/40 transition-all cursor-pointer group"
+             (click)="userInput = 'Hola, vengo de otra universidad y quiero convalidar mi récord de materias aprobadas para ingresar a la carrera de ingeniería.'">
+          <div class="text-emerald-400 text-xs font-bold mb-1 group-hover:text-emerald-300">🎓 Convalidación Externa</div>
+          <p class="text-[11px] text-slate-500 leading-snug">"Vengo de otra universidad a convalidar mis materias..."</p>
+        </div>
+
+        <div class="p-3 bg-[#0a0a0a] border border-slate-800/80 rounded-xl hover:border-emerald-500/40 transition-all cursor-pointer group"
+             (click)="userInput = 'Estimados, soy docente investigador y requiero solicitar el financiamiento corporativo para la publicación de un nuevo libro científico.'">
+          <div class="text-emerald-400 text-xs font-bold mb-1 group-hover:text-emerald-300">🔬 Fondos de Investigación</div>
+          <p class="text-[11px] text-slate-500 leading-snug">"Necesito fondos para publicar un artículo científico..."</p>
+        </div>
+      </div>
+    </div>
+
+    <main class="lg:col-span-7 bg-[#141414] border border-slate-800 p-6 sm:p-8 rounded-2xl shadow-xl flex flex-col justify-between h-full min-h-[450px]">
+      <div class="flex flex-col text-left h-full">
+        <div class="flex justify-between items-center mb-3">
+          <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Consola del Solicitante</label>
+          <span class="text-[10px] text-slate-600 font-mono px-2 py-0.5 bg-[#0a0a0a] border border-slate-800/80 rounded">NLP Prompt Engine</span>
+        </div>
+        
+        <textarea 
+          [(ngModel)]="userInput" 
+          [disabled]="loading"
+          rows="12"
+          placeholder="Escriba aquí su solicitud detallada de forma libre o presione una de las tarjetas sugeridas de la izquierda..."
+          class="w-full flex-1 px-5 py-4 bg-[#070707] border border-slate-800 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 transition-all resize-none shadow-inner text-sm leading-relaxed font-mono"></textarea>
+      </div>
+
+      <div class="mt-6 pt-6 border-t border-slate-800/60">
+        <button 
+          (click)="consultarVentanillaDigital()"
+          [disabled]="loading || !userInput.trim()"
+          class="w-full flex justify-center items-center py-4 px-6 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-800/60 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-bold rounded-xl shadow-lg shadow-emerald-900/10 transition-all text-sm uppercase tracking-wider focus:outline-none cursor-pointer">
+          
+          <span *ngIf="loading" class="animate-spin -ml-1 mr-3 h-4 w-4 text-white rounded-full border-2 border-transparent border-t-white" role="status"></span>
+          <span>{{ loading ? 'Evaluando Contexto Semántico con Gemini...' : 'Validar Requerimientos con el Agente AI' }}</span>
+        </button>
+
+        <div class="mt-4 flex justify-between items-center text-[11px] text-slate-500 font-mono">
+          <div class="flex items-center gap-1.5">
+            Políticas en MongoDB: <span class="text-slate-300 font-bold bg-[#0a0a0a] px-2 py-0.5 rounded border border-slate-800/80">{{ politicasParaIA.length }}</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-emerald-500 font-medium">
+            <span class="flex h-1.5 w-1.5 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+            </span>
+            Core Activo
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+</div>
+
+<app-dynamic-modal 
+  [isOpen]="isModalOpen" 
+  [config]="modalConfig"
+  (close)="isModalOpen = false"
+  (submitForm)="registrarExpedienteEnCore($event)">
+</app-dynamic-modal>

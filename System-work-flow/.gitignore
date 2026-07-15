@@ -1,0 +1,9 @@
+/frontend-angular/node_modules
+/frontend-angular/.vscode
+/backend-sprint/.vscode
+/backend-sprint/.env_docker
+/backend-fastApi/.env
+/backend-fastApi/.env_docker
+workflow-app.pem
+/backend-sprint/src/main/resources/workflow-app-firebase-key.json
+/frontend-angular/dist

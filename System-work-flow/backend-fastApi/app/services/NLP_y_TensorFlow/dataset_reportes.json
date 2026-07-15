@@ -1,0 +1,1161 @@
+{
+    "dataset": [
+        {
+            "texto": "generar un excel con las tareas que completó el Funcionario1 en la biblioteca",
+            "formato": "EXCEL",
+            "target_collection": "Bitacora",
+            "entidades": {
+                "user.name": "Funcionario1",
+                "user.departamentName": "Biblioteca"
+            }
+        },
+        {
+            "texto": "muéstrame en pantalla los pasos de la Nueva Política que tenían archivos multimedia",
+            "formato": "PANTALLA",
+            "target_collection": "Bitacora",
+            "entidades": {
+                "policyName": "Nueva Política",
+                "hasMultimedia": true
+            }
+        },
+            {
+            "texto": "sácame un reporte de los trámites pendientes en el departamento de finanzas",
+            "formato": "PANTALLA",
+            "target_collection": "Bitacora",
+            "entidades": {
+                "action": "PENDING",
+                "user.departamentName": "Finanzas"
+            }
+            },
+            {
+            "texto": "necesito un excel con las tareas completadas por el funcionario1",
+            "formato": "EXCEL",
+            "target_collection": "Bitacora",
+            "entidades": {
+                "action": "SUBMITTED",
+                "user.name": "Funcionario1"
+            }
+            },
+            {
+            "texto": "muéstrame cuántas tareas de emisión de titulo academico están atascadas",
+            "formato": "PANTALLA",
+            "target_collection": "Bitacora",
+            "entidades": {
+                "policyName": "Emisión de Titulo Academico",
+                "action": "PENDING"
+            }
+            },
+            {
+            "texto": "quiero ver en pantalla qué se hizo en el paso verificar deudas matricula",
+            "formato": "PANTALLA",
+            "target_collection": "Bitacora",
+            "entidades": {
+                "nodeName": "VERIFICAR DEUDAS MATRICULA"
+            }
+            },
+            {
+            "texto": "generar word con las acciones enviadas de la nueva política",
+            "formato": "WORD",
+            "target_collection": "Bitacora",
+            "entidades": {
+                "action": "SUBMITTED",
+                "policyName": "Nueva Política"
+            }
+            },
+            {
+            "texto": "búscame los registros que tengan archivos multimedia en la biblioteca",
+            "formato": "PANTALLA",
+            "target_collection": "Bitacora",
+            "entidades": {
+                "hasMultimedia": true,
+                "user.departamentName": "Biblioteca"
+            }
+            },
+            {
+            "texto": "dame un excel de las actividades que todavía están sin asignar en finanzas",
+            "formato": "EXCEL",
+            "target_collection": "Bitacora",
+            "entidades": {
+                "action": "PENDING",
+                "user.departamentName": "Finanzas"
+            }
+            },
+            {
+            "texto": "reporte pdf de los pasos completados que tardaron demasiado",
+            "formato": "WORD",
+            "target_collection": "Bitacora",
+            "entidades": {
+                "action": "SUBMITTED"
+            }
+            },
+            {
+            "texto": "quiero ver todas las tareas de la biblioteca",
+            "formato": "PANTALLA",
+            "target_collection": "Bitacora",
+            "entidades": {
+                "user.departamentName": "Biblioteca"
+            }
+            },
+            {
+            "texto": "descargar csv con el historial del nodo verificar deudas matricula",
+            "formato": "EXCEL",
+            "target_collection": "Bitacora",
+            "entidades": {
+                "nodeName": "VERIFICAR DEUDAS MATRICULA"
+            }
+            },
+
+            {
+      "texto": "sácame un excel con todos los documentos activos en el sistema",
+      "formato": "EXCEL",
+      "target_collection": "documents",
+      "entidades": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "texto": "quiero ver en pantalla los archivos docx que subió Elias Puma",
+      "formato": "PANTALLA",
+      "target_collection": "documents",
+      "entidades": {
+        "fileType": "docx",
+        "updatedBy": "Elias Puma"
+      }
+    },
+    {
+      "texto": "generar reporte en word de los archivos pdf adjuntos",
+      "formato": "WORD",
+      "target_collection": "documents",
+      "entidades": {
+        "fileType": "pdf"
+      }
+    },
+    {
+      "texto": "muéstrame todos los departamentos registrados",
+      "formato": "PANTALLA",
+      "target_collection": "departaments",
+      "entidades": {}
+    },
+    {
+      "texto": "descargar csv del catálogo de áreas y departamentos",
+      "formato": "EXCEL",
+      "target_collection": "departaments",
+      "entidades": {}
+    },
+    {
+      "texto": "dame la lista de documentos que están activos",
+      "formato": "PANTALLA",
+      "target_collection": "documents",
+      "entidades": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "texto": "buscar los reportes excel subidos recientemente por Elias Puma",
+      "formato": "PANTALLA",
+      "target_collection": "documents",
+      "entidades": {
+        "fileType": "xlsx",
+        "updatedBy": "Elias Puma"
+      }
+    },
+    {
+      "texto": "necesito que me exportes a word los documentos que tengan el nombre hallazgos",
+      "formato": "WORD",
+      "target_collection": "documents",
+      "entidades": {
+        "fileName": "hallazgos"
+      }
+    },
+    {
+      "texto": "exportar la lista de departamentos",
+      "formato": "EXCEL",
+      "target_collection": "departaments",
+      "entidades": {}
+    },
+    {
+      "texto": "qué documentos subió el usuario Elias Puma",
+      "formato": "PANTALLA",
+      "target_collection": "documents",
+      "entidades": {
+        "updatedBy": "Elias Puma"
+      }
+    },
+
+
+    {
+      "texto": "sácame un excel con las presentaciones de powerpoint que subió el funcionario1",
+      "formato": "EXCEL",
+      "target_collection": "documents",
+      "entidades": {
+        "fileType": "pptx",
+        "updatedBy": "Funcionario1"
+      }
+    },
+    {
+      "texto": "muéstrame en pantalla los archivos pptx que están activos",
+      "formato": "PANTALLA",
+      "target_collection": "documents",
+      "entidades": {
+        "fileType": "pptx",
+        "status": "ACTIVE"
+      }
+    },
+	{"texto": "genera un reporte excel de los trámites de admisiones", "formato": "EXCEL", "target_collection": "instances", "entidades": {}},
+    {"texto": "descarga el listado en excel de usuarios activos", "formato": "EXCEL", "target_collection": "users", "entidades": {}},
+    {"texto": "necesito excel con el historial de la biblioteca", "formato": "EXCEL", "target_collection": "Bitacora", "entidades": {}},
+    {"texto": "exportar a excel la política de homologación", "formato": "EXCEL", "target_collection": "policy", "entidades": {}},
+    {"texto": "dame un excel con los perfiles del sistema", "formato": "EXCEL", "target_collection": "ephemeral_profiles", "entidades": {}},
+    {"texto": "generar word de la política de licencias", "formato": "WORD", "target_collection": "policy", "entidades": {}},
+    {"texto": "reporte en word del usuario Elias Puma", "formato": "WORD", "target_collection": "users", "entidades": {}},
+    {"texto": "quiero un documento word con los hallazgos de la bitácora", "formato": "WORD", "target_collection": "Bitacora", "entidades": {}},
+    {"texto": "imprimir en word el contrato del funcionario1", "formato": "WORD", "target_collection": "documents", "entidades": {}},
+    {"texto": "necesito un word con los roles definidos", "formato": "WORD", "target_collection": "roles", "entidades": {}},
+    {"texto": "excel con los documentos de la dirección académica", "formato": "EXCEL", "target_collection": "documents", "entidades": {}},
+    {"texto": "excel con las instancias que están fallidas", "formato": "EXCEL", "target_collection": "instances", "entidades": {}},
+    {"texto": "descarga los roles en excel", "formato": "EXCEL", "target_collection": "roles", "entidades": {}},
+    {"texto": "genera word con los trámites finalizados", "formato": "WORD", "target_collection": "instances", "entidades": {}},
+    {"texto": "reporte word de la actividad de finanzas", "formato": "WORD", "target_collection": "Bitacora", "entidades": {}},
+    {"texto": "excel con los perfiles inactivos", "formato": "EXCEL", "target_collection": "ephemeral_profiles", "entidades": {}},
+    {"texto": "word con el resumen de la política de admisiones", "formato": "WORD", "target_collection": "policy", "entidades": {}},
+    {"texto": "excel con las tareas de finanzas", "formato": "EXCEL", "target_collection": "Bitacora", "entidades": {}},
+    {"texto": "word con el registro de la biblioteca", "formato": "WORD", "target_collection": "Bitacora", "entidades": {}},
+    {"texto": "excel con la lista de documentos subidos", "formato": "EXCEL", "target_collection": "documents", "entidades": {}},
+    {
+      "texto": "quiero ver todas las presentaciones que se adjuntaron en el sistema",
+      "formato": "PANTALLA",
+      "target_collection": "documents",
+      "entidades": {
+        "fileType": "pptx"
+      }
+    },
+    {
+      "texto": "generar reporte word de los documentos subidos por el funcionario1",
+      "formato": "WORD",
+      "target_collection": "documents",
+      "entidades": {
+        "updatedBy": "Funcionario1"
+      }
+    },
+{
+        "texto": "exportar a excel el histórico completo de movimientos en bitácora",
+        "formato": "EXCEL",
+        "target_collection": "Bitacora",
+        "entidades": {}
+    },
+    {
+        "texto": "descargar en excel los registros de trámites de finanzas",
+        "formato": "EXCEL",
+        "target_collection": "instances",
+        "entidades": { "currentDepartmentId": "6a1de3bfd29588f1f8324c85" }
+    },
+    {
+        "texto": "generar una planilla excel con la lista de documentos activos",
+        "formato": "EXCEL",
+        "target_collection": "documents",
+        "entidades": { "status": "ACTIVE" }
+    },
+    {
+        "texto": "crear un excel con el detalle de los usuarios que están bloqueados",
+        "formato": "EXCEL",
+        "target_collection": "users",
+        "entidades": { "isActive": false }
+    },
+    {
+        "texto": "bajar a excel el estado de todas las políticas del sistema",
+        "formato": "EXCEL",
+        "target_collection": "policy",
+        "entidades": {}
+    },
+    {
+        "texto": "descargar lista excel de todas las áreas y departamentos registrados",
+        "formato": "EXCEL",
+        "target_collection": "departaments",
+        "entidades": {}
+    },
+    {
+        "texto": "generar reporte word con los detalles del trámite pendiente",
+        "formato": "WORD",
+        "target_collection": "instances",
+        "entidades": { "status": "WAITING_FOR_HUMAN" }
+    },
+    {
+        "texto": "crear un documento word con la biografía del usuario Elias Puma",
+        "formato": "WORD",
+        "target_collection": "users",
+        "entidades": { "name": "Elias Puma" }
+    },
+    {
+        "texto": "exportar a word los metadatos de los documentos multimedia",
+        "formato": "WORD",
+        "target_collection": "documents",
+        "entidades": { "hasMultimedia": true }
+    },
+    {
+        "texto": "hacer un informe word sobre el flujo de adquisición de licencias",
+        "formato": "WORD",
+        "target_collection": "policy",
+        "entidades": { "name": "Adquisición de Licencias de Software" }
+    },
+    {
+        "texto": "documentar en word todas las actividades realizadas en la biblioteca",
+        "formato": "WORD",
+        "target_collection": "Bitacora",
+        "entidades": { "user.departamentName": "Biblioteca" }
+    },
+    {
+        "texto": "crear un reporte word de los permisos asociados al rol de administrador",
+        "formato": "WORD",
+        "target_collection": "roles",
+        "entidades": { "roleName": "Administrador" }
+    },
+    {
+        "texto": "descargar reporte en formato excel de las instancias fallidas",
+        "formato": "EXCEL",
+        "target_collection": "instances",
+        "entidades": { "status": "FAILED" }
+    },
+    {
+        "texto": "quiero el perfil de Elias Puma exportado a word",
+        "formato": "WORD",
+        "target_collection": "ephemeral_profiles",
+        "entidades": { "name": "Elias Puma" }
+    },
+    {
+        "texto": "bajar a excel los contratos firmados por el funcionario1",
+        "formato": "EXCEL",
+        "target_collection": "documents",
+        "entidades": { "updatedBy": "Funcionario1" }
+    },
+    {
+      "texto": "sácame un excel con todos los perfiles efímeros que están activos en el sistema",
+      "formato": "EXCEL",
+      "target_collection": "ephemeral_profiles",
+      "entidades": {
+        "isActive": true
+      }
+    },
+    {
+      "texto": "muéstrame en pantalla el perfil del ciudadano con documento 12345",
+      "formato": "PANTALLA",
+      "target_collection": "ephemeral_profiles",
+      "entidades": {
+        "documentId": "12345"
+      }
+    },
+	{
+        "texto": "necesito un excel con todos los trámites completados en la dirección académica",
+        "formato": "EXCEL",
+        "target_collection": "instances",
+        "entidades": { "status": "COMPLETED", "currentDepartmentId": "6a1de2c3d29588f1f8324c82" }
+    },
+    {
+        "texto": "muéstrame en pantalla el historial de movimientos de la cuenta de Elias Puma",
+        "formato": "PANTALLA",
+        "target_collection": "Bitacora",
+        "entidades": { "user.name": "Elias Puma" }
+    },
+    {
+        "texto": "generar reporte en word de todos los documentos en formato png subidos por el funcionario4",
+        "formato": "WORD",
+        "target_collection": "documents",
+        "entidades": { "fileType": "png", "updatedBy": "Funcionario4" }
+    },
+	{"texto": "genera un informe en word con el resumen de trámites de Admisiones", "formato": "WORD", "target_collection": "instances", "entidades": {"department": "Admisiones"}},
+    {"texto": "crear documento word detallando los perfiles de los usuarios bloqueados", "formato": "WORD", "target_collection": "users", "entidades": {"isActive": false}},
+    {"texto": "necesito un informe word con los hallazgos encontrados en la última revisión de bitácora", "formato": "WORD", "target_collection": "Bitacora", "entidades": {"nodeName": "hallazgos"}},
+    {"texto": "imprimir en word el detalle de la política de homologación académica", "formato": "WORD", "target_collection": "policy", "entidades": {"name": "Homologación Académica"}},
+    {"texto": "generar formato word con los datos del perfil del ciudadano 12345", "formato": "WORD", "target_collection": "ephemeral_profiles", "entidades": {"documentId": "12345"}},
+    {"texto": "redactar un word con los correos de los funcionarios de la biblioteca", "formato": "WORD", "target_collection": "users", "entidades": {"departamento": "Biblioteca"}},
+    {"texto": "preparar reporte word de las instancias que siguen pendientes en Finanzas", "formato": "WORD", "target_collection": "instances", "entidades": {"status": "WAITING_FOR_HUMAN", "department": "Finanzas"}},
+    {"texto": "crear archivo word con el listado de todos los roles de seguridad", "formato": "WORD", "target_collection": "roles", "entidades": {}},
+    {"texto": "hacer un resumen en word de todos los documentos multimedia activos", "formato": "WORD", "target_collection": "documents", "entidades": {"status": "ACTIVE", "hasMultimedia": true}},
+    {"texto": "generar un documento word con la lista de departamentos y sus encargados", "formato": "WORD", "target_collection": "departaments", "entidades": {}},
+    {"texto": "necesito exportar a word las actividades del usuario Elias Puma", "formato": "WORD", "target_collection": "Bitacora", "entidades": {"user": "Elias Puma"}},
+    {"texto": "redactar reporte word sobre el estado de la Nueva Política", "formato": "WORD", "target_collection": "policy", "entidades": {"name": "Nueva Política"}},
+    {"texto": "preparar documento word con los datos del usuario Root", "formato": "WORD", "target_collection": "users", "entidades": {"name": "Root"}},
+    {"texto": "crear word con el historial de documentos subidos por el Funcionario1", "formato": "WORD", "target_collection": "documents", "entidades": {"updatedBy": "Funcionario1"}},
+    {"texto": "generar informe word sobre los trámites iniciados en el mes de junio", "formato": "WORD", "target_collection": "instances", "entidades": {"createdAt": "this_month"}},
+    {"texto": "imprimir reporte word de las políticas que están en borrador", "formato": "WORD", "target_collection": "policy", "entidades": {"status": false}},
+    {"texto": "redactar word con los hallazgos de la bitácora de la Dirección Académica", "formato": "WORD", "target_collection": "Bitacora", "entidades": {"department": "Dirección Académica"}},
+    {"texto": "hacer un documento word con la lista de ciudadanos registrados", "formato": "WORD", "target_collection": "ephemeral_profiles", "entidades": {}},
+    {"texto": "preparar un word con el detalle de las instancias fallidas", "formato": "WORD", "target_collection": "instances", "entidades": {"status": "FAILED"}},
+    {"texto": "generar un word con los permisos del rol de Recepcionista", "formato": "WORD", "target_collection": "roles", "entidades": {"name": "Recepcionista"}},
+    {"texto": "documentar en word los eventos recientes de la Asesoría Legal", "formato": "WORD", "target_collection": "Bitacora", "entidades": {"department": "Asesoria Legal Corporativa"}},
+    {"texto": "crear archivo word con la lista de usuarios activos", "formato": "WORD", "target_collection": "users", "entidades": {"isActive": true}},
+    {"texto": "redactar word con el resumen de la política de licencias de software", "formato": "WORD", "target_collection": "policy", "entidades": {"name": "Adquisición de Licencias de Software"}},
+    {"texto": "generar word con los documentos subidos por el Funcionario3", "formato": "WORD", "target_collection": "documents", "entidades": {"updatedBy": "Funcionario3"}},
+    {"texto": "imprimir en word el detalle del perfil efímero con id 12345", "formato": "WORD", "target_collection": "ephemeral_profiles", "entidades": {"documentId": "12345"}},
+    {
+        "texto": "dame un excel con los usuarios que tienen el rol de recepcionista",
+        "formato": "EXCEL",
+        "target_collection": "users",
+        "entidades": { "role.name": "Recepcionista" }
+    },
+    {
+        "texto": "quiero ver en pantalla qué archivos fueron actualizados en el último mes por marketing",
+        "formato": "PANTALLA",
+        "target_collection": "documents",
+        "entidades": { "updatedAt": "last_month", "allowedDepartments.departmentId": "6a1de3d0d29588f1f8324c86" }
+    },
+    {
+        "texto": "sácame un csv con los procesos que están esperando revisión humana en finanzas",
+        "formato": "EXCEL",
+        "target_collection": "instances",
+        "entidades": { "status": "WAITING_FOR_HUMAN", "currentDepartmentId": "6a1de3bfd29588f1f8324c85" }
+    },
+    {
+        "texto": "lista en pantalla de todas las políticas que no están publicadas",
+        "formato": "PANTALLA",
+        "target_collection": "policy",
+        "entidades": { "status": false }
+    },
+    {
+        "texto": "reporte word de los roles de administrador en el sistema",
+        "formato": "WORD",
+        "target_collection": "roles",
+        "entidades": { "name": "Administrador" }
+    },
+    {
+        "texto": "dame un excel de las capturas de pantalla activas",
+        "formato": "EXCEL",
+        "target_collection": "documents",
+        "entidades": { "fileType": "png", "status": "ACTIVE" }
+    },
+    {
+        "texto": "muéstrame en pantalla las políticas con pasos asignados a la biblioteca",
+        "formato": "PANTALLA",
+        "target_collection": "policy",
+        "entidades": { "workflow.swimlanes.name": "BIBLIOTECA" }
+    },
+	{
+        "texto": "necesito extraer a excel la base de datos completa de funcionarios",
+        "formato": "EXCEL",
+        "target_collection": "users",
+        "entidades": {}
+    },
+    {
+        "texto": "dame un reporte word con el perfil del usuario Root",
+        "formato": "WORD",
+        "target_collection": "users",
+        "entidades": { "name": "Root" }
+    },
+    {
+        "texto": "quiero ver en pantalla qué permisos tiene el rol de Administrador",
+        "formato": "PANTALLA",
+        "target_collection": "roles",
+        "entidades": { "roleName": "Administrador" }
+    },
+    {
+        "texto": "descargar en excel el log de movimientos del sistema",
+        "formato": "EXCEL",
+        "target_collection": "Bitacora",
+        "entidades": {}
+    },
+    {
+        "texto": "muéstrame en pantalla las políticas que vencen esta semana",
+        "formato": "PANTALLA",
+        "target_collection": "policy",
+        "entidades": { "status": "expiring_soon" }
+    },
+    {
+        "texto": "generar excel con todos los trámites iniciados en el mes de junio",
+        "formato": "EXCEL",
+        "target_collection": "instances",
+        "entidades": { "createdAt": "this_month" }
+    },
+    {
+        "texto": "dame un word con los documentos de identificación de los ciudadanos",
+        "formato": "WORD",
+        "target_collection": "ephemeral_profiles",
+        "entidades": {}
+    },
+    {
+        "texto": "necesito exportar a csv los roles asignados al usuario Elias Puma",
+        "formato": "EXCEL",
+        "target_collection": "roles",
+        "entidades": { "user": "Elias Puma" }
+    },
+    {
+        "texto": "ver en pantalla la lista de todos los departamentos y sus encargados",
+        "formato": "PANTALLA",
+        "target_collection": "departaments",
+        "entidades": {}
+    },
+    {
+        "texto": "reporte excel detallado de todas las instancias fallidas",
+        "formato": "EXCEL",
+        "target_collection": "instances",
+        "entidades": { "status": "FAILED" }
+    },
+    {
+      "texto": "necesito un reporte en word de las cuentas de solicitantes inactivas",
+      "formato": "WORD",
+      "target_collection": "ephemeral_profiles",
+      "entidades": {
+        "isActive": false
+      }
+    },
+    {
+      "texto": "buscar en pantalla los datos del perfil de Elias Puma",
+      "formato": "PANTALLA",
+      "target_collection": "ephemeral_profiles",
+      "entidades": {
+        "name": "Elias Puma"
+      }
+    },
+    {
+      "texto": "descargar csv con la lista de correos de los perfiles activos",
+      "formato": "EXCEL",
+      "target_collection": "ephemeral_profiles",
+      "entidades": {
+        "isActive": true
+      }
+    },
+    {
+      "texto": "dame la lista de todos los ciudadanos registrados en el portal",
+      "formato": "PANTALLA",
+      "target_collection": "ephemeral_profiles",
+      "entidades": {}
+    },
+    {
+      "texto": "quiero ver si el carnet 12345 tiene un perfil activo",
+      "formato": "PANTALLA",
+      "target_collection": "ephemeral_profiles",
+      "entidades": {
+        "documentId": "12345",
+        "isActive": true
+      }
+    },
+    {
+      "texto": "exportar a excel los datos de contacto del usuario Elias Puma",
+      "formato": "EXCEL",
+      "target_collection": "ephemeral_profiles",
+      "entidades": {
+        "name": "Elias Puma"
+      }
+    },
+
+    {
+      "texto": "sácame un excel con todos los trámites que ya están completados",
+      "formato": "EXCEL",
+      "target_collection": "instances",
+      "entidades": {
+        "status": "COMPLETED"
+      }
+    },
+    {
+      "texto": "muéstrame en pantalla las instancias que están en espera de un humano",
+      "formato": "PANTALLA",
+      "target_collection": "instances",
+      "entidades": {
+        "status": "WAITING_FOR_HUMAN"
+      }
+    },
+    {
+      "texto": "quiero ver los expedientes pendientes en el departamento de finanzas",
+      "formato": "PANTALLA",
+      "target_collection": "instances",
+      "entidades": {
+        "status": "WAITING_FOR_HUMAN",
+        "currentDepartmentId": "6a1de3bfd29588f1f8324c85"
+      }
+    },
+    {
+      "texto": "descargar en word el reporte de trámites finalizados",
+      "formato": "WORD",
+      "target_collection": "instances",
+      "entidades": {
+        "status": "COMPLETED"
+      }
+    },
+    {
+      "texto": "dame un excel de las instancias que pasaron por la revisión de documentos",
+      "formato": "EXCEL",
+      "target_collection": "instances",
+      "entidades": {
+        "history.nodeName": "REVISIÓN DE DOCUMENTOS"
+      }
+    },
+    {
+      "texto": "generar lista en pantalla de los trámites que pasaron por evaluación de rigor científico",
+      "formato": "PANTALLA",
+      "target_collection": "instances",
+      "entidades": {
+        "history.nodeName": "EVALUACIÓN DE RIGOR CIENTIFICO"
+      }
+    },
+    {
+      "texto": "qué procesos están atorados esperando revisión humana",
+      "formato": "PANTALLA",
+      "target_collection": "instances",
+      "entidades": {
+        "status": "WAITING_FOR_HUMAN"
+      }
+    },
+    {
+      "texto": "exportar csv de todos los expedientes que iniciaron el flujo",
+      "formato": "EXCEL",
+      "target_collection": "instances",
+      "entidades": {}
+    },
+
+
+    {
+      "texto": "sácame un excel con todas las políticas que ya están publicadas",
+      "formato": "EXCEL",
+      "target_collection": "policy",
+      "entidades": {
+        "status": true
+      }
+    },
+    {
+      "texto": "muéstrame en pantalla los flujos que todavía no están publicados",
+      "formato": "PANTALLA",
+      "target_collection": "policy",
+      "entidades": {
+        "status": false
+      }
+    },
+    {
+      "texto": "quiero ver en pantalla la política de homologación académica",
+      "formato": "PANTALLA",
+      "target_collection": "policy",
+      "entidades": {
+        "name": "Homologación Académica"
+      }
+    },
+    {
+      "texto": "descargar en word el flujo de adquisición de licencias de software",
+      "formato": "WORD",
+      "target_collection": "policy",
+      "entidades": {
+        "name": "Adquisición de Licencias de Software"
+      }
+    },
+    {
+      "texto": "dame un excel de las políticas que están en borrador",
+      "formato": "EXCEL",
+      "target_collection": "policy",
+      "entidades": {
+        "status": false
+      }
+    },
+    {
+      "texto": "lista de todos los flujos activos en el sistema",
+      "formato": "PANTALLA",
+      "target_collection": "policy",
+      "entidades": {
+        "status": true
+      }
+    },
+    {
+      "texto": "qué políticas tienen pasos asignados a finanzas",
+      "formato": "PANTALLA",
+      "target_collection": "policy",
+      "entidades": {
+        "workflow.swimlanes.name": "FINANZAS"
+      }
+    },
+    {
+      "texto": "exportar a csv el catálogo completo de trámites configurados",
+      "formato": "EXCEL",
+      "target_collection": "policy",
+      "entidades": {}
+    },
+
+    {
+      "texto": "sácame un excel con todos los usuarios que están activos",
+      "formato": "EXCEL",
+      "target_collection": "users",
+      "entidades": {
+        "isActive": true
+      }
+    },
+    {
+      "texto": "muéstrame en pantalla la lista de funcionarios inactivos",
+      "formato": "PANTALLA",
+      "target_collection": "users",
+      "entidades": {
+        "isActive": false
+      }
+    },
+    {
+      "texto": "quiero ver en pantalla los datos del usuario Root",
+      "formato": "PANTALLA",
+      "target_collection": "users",
+      "entidades": {
+        "name": "Root"
+      }
+    },
+    {
+      "texto": "dame un word con el correo del Funcionario4",
+      "formato": "WORD",
+      "target_collection": "users",
+      "entidades": {
+        "name": "Funcionario4"
+      }
+    },
+    {
+      "texto": "descargar reporte csv de las cuentas de usuario",
+      "formato": "EXCEL",
+      "target_collection": "users",
+      "entidades": {}
+    },
+    {
+      "texto": "qué usuarios del sistema están bloqueados",
+      "formato": "PANTALLA",
+      "target_collection": "users",
+      "entidades": {
+        "isActive": false
+      }
+    },
+    {
+      "texto": "muéstrame en pantalla todos los roles del sistema",
+      "formato": "PANTALLA",
+      "target_collection": "roles",
+      "entidades": {}
+    },
+    {
+      "texto": "exportar a excel la tabla de roles de seguridad",
+      "formato": "EXCEL",
+      "target_collection": "roles",
+      "entidades": {}
+    },
+	{
+      "texto": "muéstrame cuántos trámites están en espera en la oficina de Admisiones",
+      "formato": "PANTALLA",
+      "target_collection": "Bitacora",
+      "entidades": {
+        "action": "PENDING",
+        "user.departamentName": "Admisiones"
+      }
+    },
+    {
+      "texto": "dame un excel de la actividad en la Dirección de Investigación",
+      "formato": "EXCEL",
+      "target_collection": "Bitacora",
+      "entidades": {
+        "user.departamentName": "Dirección de Investigación"
+      }
+    },
+    {
+      "texto": "quiero ver qué tareas se realizaron en la Biblioteca",
+      "formato": "PANTALLA",
+      "target_collection": "Bitacora",
+      "entidades": {
+        "user.departamentName": "Biblioteca"
+      }
+    },
+    {
+      "texto": "cuáles son los trámites pendientes del departamento de Finanzas",
+      "formato": "PANTALLA",
+      "target_collection": "Bitacora",
+      "entidades": {
+        "action": "PENDING",
+        "user.departamentName": "Finanzas"
+      }
+    },
+    {
+      "texto": "filtrar por pantalla los registros de la Dirección Nacional de Finanzas",
+      "formato": "PANTALLA",
+      "target_collection": "Bitacora",
+      "entidades": {
+        "user.departamentName": "Dirección Nacional de Finanzas"
+      }
+    },
+    {
+      "texto": "generar reporte de los movimientos hechos en Asesoría Legal Corporativa",
+      "formato": "WORD",
+      "target_collection": "Bitacora",
+      "entidades": {
+        "user.departamentName": "Asesoria Legal Corporativa"
+      }
+    },
+    {
+      "texto": "muéstrame las tareas que tomó el Departamento de Compras",
+      "formato": "PANTALLA",
+      "target_collection": "Bitacora",
+      "entidades": {
+        "user.departamentName": "Departamento de compras"
+      }
+    },
+    {
+      "texto": "dame el detalle de las actividades de Admisiones",
+      "formato": "EXCEL",
+      "target_collection": "Bitacora",
+      "entidades": {
+        "user.departamentName": "Admisiones"
+      }
+    },
+
+	{
+            "texto": "sácame un excel con los trámites pendientes en el departamento de Finanzas",
+            "formato": "EXCEL",
+            "target_collection": "instances",
+            "entidades": {"status": "WAITING_FOR_HUMAN", "currentDepartmentId": "6a1de3bfd29588f1f8324c85"}
+        },
+        {
+            "texto": "muéstrame en pantalla las tareas que están en la Biblioteca",
+            "formato": "PANTALLA",
+            "target_collection": "Bitacora",
+            "entidades": {"user.departamentName": "Biblioteca"}
+        },
+        {
+            "texto": "necesito un reporte en word de los archivos del Departamento de compras",
+            "formato": "WORD",
+            "target_collection": "documents",
+            "entidades": {"allowedDepartments.departmentId": "6a1de5e5d29588f1f8324c89"}
+        },
+        {
+            "texto": "dame un listado de todos los funcionarios activos en Admisiones",
+            "formato": "PANTALLA",
+            "target_collection": "users",
+            "entidades": {"departamento": "6a1de05dd29588f1f8324c81"}
+        },
+        {
+            "texto": "quiero ver qué se hizo en la Dirección Nacional de Finanzas",
+            "formato": "PANTALLA",
+            "target_collection": "Bitacora",
+            "entidades": {"user.departamentName": "Dirección Nacional de Finanzas"}
+        },
+        {
+            "texto": "generar reporte de documentos de la Dirección de Marketing",
+            "formato": "EXCEL",
+            "target_collection": "documents",
+            "entidades": {"allowedDepartments.departmentId": "6a1de3d0d29588f1f8324c86"}
+        },
+        {
+            "texto": "sácame la lista de trámites que pasaron por Jefatura de Carrera",
+            "formato": "EXCEL",
+            "target_collection": "instances",
+            "entidades": {"history.departmentName": "Jefatura de Carrera"}
+        },
+        {
+            "texto": "muéstrame los documentos de la Asesoria Legal Corporativa",
+            "formato": "PANTALLA",
+            "target_collection": "documents",
+            "entidades": {"allowedDepartments.departmentId": "6a1de5fed29588f1f8324c8a"}
+        },
+        {
+            "texto": "quiero el listado de docentes registrados en el sistema",
+            "formato": "PANTALLA",
+            "target_collection": "users",
+            "entidades": {"departamento": "6a1ddb74d29588f1f8324c7f"}
+        },
+        {
+            "texto": "dame un informe de la Decanatura",
+            "formato": "WORD",
+            "target_collection": "Bitacora",
+            "entidades": {"user.departamentName": "Decanatura"}
+        },
+        {
+            "texto": "lista de todos los departamentos registrados",
+            "formato": "PANTALLA",
+            "target_collection": "departaments",
+            "entidades": {}
+        },
+        {
+            "texto": "trámites que están siendo revisados en Dirección Académica Nacional",
+            "formato": "PANTALLA",
+            "target_collection": "instances",
+            "entidades": {"currentDepartmentId": "6a1de2c3d29588f1f8324c82"}
+        },
+		{
+      "texto": "sácame un excel con todos los archivos de video mp4 activos",
+      "formato": "EXCEL",
+      "target_collection": "documents",
+      "entidades": {
+        "fileType": "mp4",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "texto": "muéstrame en pantalla las grabaciones de audio m4a subidas por Elias Puma",
+      "formato": "PANTALLA",
+      "target_collection": "documents",
+      "entidades": {
+        "fileType": "m4a",
+        "updatedBy": "Elias Puma"
+      }
+    },
+    {
+      "texto": "necesito un reporte en word de todas las capturas de pantalla png",
+      "formato": "WORD",
+      "target_collection": "documents",
+      "entidades": {
+        "fileType": "png"
+      }
+    },
+    {
+      "texto": "buscar en pantalla los documentos pdf que subió el Funcionario3",
+      "formato": "PANTALLA",
+      "target_collection": "documents",
+      "entidades": {
+        "fileType": "pdf",
+        "updatedBy": "Funcionario3"
+      }
+    },
+    {
+      "texto": "descargar csv con todos los archivos multimedia activos del Departamento de compras",
+      "formato": "EXCEL",
+      "target_collection": "documents",
+      "entidades": {
+        "allowedDepartments.departmentId": "6a1de5e5d29588f1f8324c89",
+        "status": "ACTIVE"
+      }
+    },
+	{
+      "texto": "sácame un reporte con todos los usuarios que tienen el rol de Administrador",
+      "formato": "EXCEL",
+      "target_collection": "users",
+      "entidades": {
+        "role.name": "Administrador"
+      }
+    },
+    {
+      "texto": "muéstrame en pantalla qué usuarios son Recepcionistas",
+      "formato": "PANTALLA",
+      "target_collection": "users",
+      "entidades": {
+        "role.name": "Recepcionista"
+      }
+    },
+    {
+      "texto": "necesito ver todos los perfiles con rol de Root",
+      "formato": "PANTALLA",
+      "target_collection": "users",
+      "entidades": {
+        "role.name": "Root"
+      }
+    },
+    {
+      "texto": "exportar a excel la lista de roles definidos en el sistema",
+      "formato": "EXCEL",
+      "target_collection": "roles",
+      "entidades": {}
+    },
+	{
+      "texto": "sácame un excel con todos los funcionarios registrados en el sistema",
+      "formato": "EXCEL",
+      "target_collection": "users",
+      "entidades": {}
+    },
+    {
+      "texto": "muéstrame en pantalla los detalles del usuario Root",
+      "formato": "PANTALLA",
+      "target_collection": "users",
+      "entidades": {"name": "Root"}
+    },
+    {
+      "texto": "quiero ver la lista de todos los usuarios activos",
+      "formato": "PANTALLA",
+      "target_collection": "users",
+      "entidades": {"isActive": true}
+    },
+    {
+      "texto": "dame un word con el correo electrónico del Funcionario3",
+      "formato": "WORD",
+      "target_collection": "users",
+      "entidades": {"name": "Funcionario3"}
+    },
+    {
+      "texto": "buscar los usuarios que pertenecen al departamento de Biblioteca",
+      "formato": "PANTALLA",
+      "target_collection": "users",
+      "entidades": {"departamento": "69ee3dcc63ab475f3d68b659"}
+    },
+    {
+      "texto": "generar reporte de todos los recepcionistas registrados",
+      "formato": "EXCEL",
+      "target_collection": "users",
+      "entidades": {"role": "69ee3d3f63ab475f3d68b658"}
+    },
+    {
+      "texto": "listar todos los perfiles de tipo Administrador",
+      "formato": "PANTALLA",
+      "target_collection": "users",
+      "entidades": {"role": "69ee3d3463ab475f3d68b657"}
+    },
+    {
+        "texto": "dame los documentos multimedia de los trámites que fueron rechazados por el funcionario Juan",
+        "formato": "EXCEL",
+        "target_collection": ["instances", "Bitacora", "documents"],
+        "join_logic": "instances.id -> Bitacora.instanceId -> documentos.instanceId",
+        "entidades": {
+            "Bitacora.action": "REJECTED",
+            "Bitacora.user.name": "Juan"
+        }
+    },
+    {
+        "texto": "reporte de los departamentos donde el Funcionario1 ha subido archivos",
+        "formato": "PANTALLA",
+        "target_collection": ["users", "documents"],
+        "join_logic": "users.name -> documentos.updatedBy",
+        "entidades": {
+            "users.name": "Funcionario1"
+        }
+    },
+	{
+    "texto": "muéstrame los trámites iniciados esta semana",
+    "formato": "PANTALLA",
+    "target_collection": "instances",
+    "entidades": {
+        "createdAt": "this_week"
+    }
+},
+{
+    "texto": "dame el reporte de documentos modificados en el último mes",
+    "formato": "EXCEL",
+    "target_collection": "documents",
+    "entidades": {
+        "updatedAt": "last_month"
+    }
+},
+
+{
+    "texto": "qué trámites NO han sido revisados por el departamento de Legal",
+    "formato": "PANTALLA",
+    "target_collection": "instances",
+    "entidades": {
+        "status": "NOT_REACHED",
+        "department": "Asesoria Legal Corporativa"
+    }
+},
+{
+        "texto": "Genera un reporte en pantalla de todos los trámites de 'Baja Médica' iniciados por el ciudadano Carlos",
+        "formato": "PANTALLA",
+        "target_collection": ["instances", "policy", "users"],
+        "join_logic": "policy._id -> instances.policyId, users._id -> instances.profileId",
+        "entidades": {
+            "policy.name": "Baja Médica",
+            "users.name": "Carlos"
+        }
+    },
+    {
+        "texto": "Descargar en word el historial de los trámites que estuvieron observados en el departamento de Finanzas",
+        "formato": "WORD",
+        "target_collection": ["Bitacora", "departaments", "instances"],
+        "join_logic": "departamentos._id -> Bitacora.deptId, instances._id -> Bitacora.instanceId",
+        "entidades": {
+            "departamentos.name": "Finanzas",
+            "Bitacora.status": "OBSERVADO"
+        }
+    },
+    {
+        "texto": "Muéstrame en pantalla los PDFs adjuntos a los trámites de contratación completados",
+        "formato": "PANTALLA",
+        "target_collection": ["documents", "instances", "policy"],
+        "join_logic": "policy._id -> instances.policyId -> documentos.instanceId",
+        "entidades": {
+            "documentos.fileType": "pdf",
+            "instances.status": "COMPLETED",
+            "policy.name": "contratación"
+        }
+    },
+    {
+        "texto": "Quiero un excel con todas las acciones de aprobación realizadas por el director en el último mes",
+        "formato": "EXCEL",
+        "target_collection": ["Bitacora", "users"],
+        "join_logic": "users._id -> Bitacora.userId",
+        "entidades": {
+            "Bitacora.action": "APPROVED",
+            "users.role": "director",
+            "Bitacora.date": "last_month"
+        }
+    },
+    {
+        "texto": "Exportar a excel todos los documentos con error que pertenecen a trámites de ciudadanos de Santa Cruz",
+        "formato": "EXCEL",
+        "target_collection": ["documents", "users", "instances"],
+        "join_logic": "users._id -> instances.profileId -> documentos.instanceId",
+        "entidades": {
+            "documentos.status": "ERROR",
+            "users.city": "Santa Cruz"
+        }
+    },
+    {
+        "texto": "Muéstrame el reporte en pantalla de los trámites que pasaron por la Ventanilla Única y terminaron rechazados",
+        "formato": "PANTALLA",
+        "target_collection": ["instances", "Bitacora", "departaments"],
+        "join_logic": "instances._id -> Bitacora.instanceId, departamentos._id -> Bitacora.deptId",
+        "entidades": {
+            "instances.status": "RECHAZADO",
+            "departamentos.name": "Ventanilla Única"
+        }
+    },
+
+{
+        "texto": "Muéstrame en pantalla todos los trámites de 'Licencia de Funcionamiento' solicitados por el ciudadano con carnet 8923011",
+        "formato": "PANTALLA",
+        "target_collection": ["instances", "policy", "ephemeral_profiles"],
+        "join_logic": "policy._id -> instances.policyId, ephemeral_profiles._id -> instances.profileId",
+        "entidades": {
+            "policy.name": "Licencia de Funcionamiento",
+            "ephemeral_profiles.documentId": "8923011"
+        }
+    },
+    {
+        "texto": "Exportar a excel todas las acciones de rechazo realizadas por usuarios con el rol de 'Supervisor' en el departamento Legal",
+        "formato": "EXCEL",
+        "target_collection": ["bitacora", "users", "roles", "departaments"],
+        "join_logic": "roles._id -> users.roleId -> bitacora.userId, departaments._id -> bitacora.deptId",
+        "entidades": {
+            "bitacora.action": "REJECTED",
+            "roles.name": "Supervisor",
+            "departaments.name": "Legal"
+        }
+    },
+    {
+        "texto": "Descargar en word un reporte de los documentos PDF adjuntados en los trámites que inició la ciudadana Maria Gomez",
+        "formato": "WORD",
+        "target_collection": ["documents", "instances", "ephemeral_profiles"],
+        "join_logic": "ephemeral_profiles._id -> instances.profileId -> documents.instanceId",
+        "entidades": {
+            "documents.fileType": "pdf",
+            "ephemeral_profiles.name": "Maria Gomez"
+        }
+    },
+    {
+        "texto": "Quiero un excel con el historial de los trámites de 'Baja Médica' que fueron aprobados por el usuario admin",
+        "formato": "EXCEL",
+        "target_collection": ["bitacora", "instances", "policy", "users"],
+        "join_logic": "policy._id -> instances.policyId -> bitacora.instanceId, users._id -> bitacora.userId",
+        "entidades": {
+            "policy.name": "Baja Médica",
+            "bitacora.action": "APPROVED",
+            "users.username": "admin"
+        }
+    },
+    {
+        "texto": "Genera un reporte en pantalla de todos los funcionarios del departamento de Recursos Humanos que tienen rol de Auditor",
+        "formato": "PANTALLA",
+        "target_collection": ["users", "departaments", "roles"],
+        "join_logic": "departaments._id -> users.deptId, roles._id -> users.roleId",
+        "entidades": {
+            "departaments.name": "Recursos Humanos",
+            "roles.name": "Auditor"
+        }
+    },
+    {
+        "texto": "Exportar a word los documentos con error que fueron subidos durante la revisión en Ventanilla Única",
+        "formato": "WORD",
+        "target_collection": ["documents", "bitacora", "departaments"],
+        "join_logic": "departaments._id -> bitacora.deptId -> documents.taskId",
+        "entidades": {
+            "documents.status": "ERROR",
+            "departaments.name": "Ventanilla Única"
+        }
+    },
+    {
+        "texto": "Muéstrame en pantalla el registro de acciones que hizo el funcionario Juan sobre los trámites iniciados por ciudadanos de Warnes",
+        "formato": "PANTALLA",
+        "target_collection": ["bitacora", "users", "instances", "ephemeral_profiles"],
+        "join_logic": "users._id -> bitacora.userId, ephemeral_profiles._id -> instances.profileId -> bitacora.instanceId",
+        "entidades": {
+            "users.name": "Juan",
+            "ephemeral_profiles.city": "Warnes"
+        }
+    }
+    ]
+}

@@ -1,0 +1,168 @@
+<div class="p-8 min-h-screen bg-[#0a0a0a] text-white font-sans">
+  <div class="max-w-7xl mx-auto">
+    
+    <header class="mb-8 flex justify-between items-end">
+      <div>
+        <h1 class="text-3xl font-black text-emerald-500 tracking-tight">Centro de Comando Analítico</h1>
+        <p class="text-neutral-400 mt-1">Rendimiento en tiempo real de los flujos BPMN</p>
+      </div>
+    </header>
+
+
+      <div class="mt-8 bg-[#141414] border border-blue-500/30 shadow-[0_0_20px_rgba(59,130,246,0.05)] rounded-xl p-6 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 to-emerald-500"></div>
+      
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-blue-400 font-bold uppercase tracking-wider text-xs flex items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          Jarvis: Generador de Reportes a Medida
+        </h3>
+      </div>
+
+      <div class="flex gap-3">
+        <input type="text" [(ngModel)]="promptReporte" 
+               placeholder="Ej: Muéstrame en pantalla un reporte de los trámites de marketing rechazados este mes..."
+               class="flex-1 bg-[#0a0a0a] border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+               (keyup.enter)="generarReporteDinamico()">
+               
+        <button (click)="generarReporteDinamico()" [disabled]="isGeneratingReport || !promptReporte"
+                class="bg-blue-600 hover:bg-blue-500 disabled:bg-neutral-800 disabled:text-neutral-500 text-white font-bold px-6 py-3 rounded-lg transition-all flex items-center gap-2">
+          <span *ngIf="!isGeneratingReport">Generar</span>
+          <div *ngIf="isGeneratingReport" class="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full"></div>
+        </button>
+      </div>
+
+      <div *ngIf="reporteDinamicoData.length > 0" class="mt-8 animate-fade-in">
+        <div class="flex justify-between items-center mb-4">
+          <h4 class="text-emerald-400 font-bold text-sm">Resultados de la Búsqueda</h4>
+          <span class="text-xs bg-[#1a1a1a] border border-neutral-800 px-3 py-1 rounded text-neutral-400">
+            {{ reporteDinamicoData.length }} registros encontrados
+          </span>
+        </div>
+
+        <div class="overflow-x-auto [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-[#0a0a0a] [&::-webkit-scrollbar-thumb]:bg-slate-700 [&::-webkit-scrollbar-thumb]:rounded-full">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr>
+                <th *ngFor="let col of reporteColumnas" class="p-3 border-b border-neutral-800 text-xs font-black text-neutral-400 uppercase tracking-wider bg-[#0f0f0f]">
+                  {{ col }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let fila of reporteDinamicoData" class="hover:bg-[#1a1a1a] transition-colors group">
+                <td *ngFor="let col of reporteColumnas" class="p-3 border-b border-neutral-800/50 text-sm text-neutral-300">
+                  {{ fila[col] || '-' }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div *ngIf="mensajeReporte" class="mt-6 p-4 rounded-lg text-sm flex items-start gap-3 transition-all"
+           [ngClass]="{'bg-blue-500/10 border-blue-500/20 text-blue-300': !mensajeReporte.includes('error'), 
+                       'bg-red-500/10 border-red-500/20 text-red-300': mensajeReporte.includes('error')}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5">
+          <circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <p>{{ mensajeReporte }}</p>
+      </div>
+    </div>
+
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      
+      <div class="bg-[#141414] border border-neutral-800 rounded-xl p-6 shadow-lg">
+        <h3 class="text-neutral-400 font-bold uppercase tracking-wider text-xs mb-4">Top Rendimiento (Funcionarios)</h3>
+        <apx-chart *ngIf="chartFuncionarios.series[0].data.length > 0"
+          [series]="chartFuncionarios.series" 
+          [chart]="chartFuncionarios.chart" 
+          [xaxis]="chartFuncionarios.xaxis"
+          [plotOptions]="chartFuncionarios.plotOptions"
+          [dataLabels]="chartFuncionarios.dataLabels"
+          [colors]="chartFuncionarios.colors"
+          [theme]="chartFuncionarios.theme">
+        </apx-chart>
+        <div *ngIf="chartFuncionarios.series[0].data.length === 0" class="h-[300px] flex items-center justify-center text-neutral-600">
+          Aún no hay datos de tareas completadas.
+        </div>
+      </div>
+
+      <div class="bg-[#141414] border border-neutral-800 rounded-xl p-6 shadow-lg">
+        <h3 class="text-neutral-400 font-bold uppercase tracking-wider text-xs mb-4">Carga de Trabajo por Trámite</h3>
+        <apx-chart *ngIf="chartPoliticas.series.length > 0"
+          [series]="chartPoliticas.series" 
+          [chart]="chartPoliticas.chart" 
+          [labels]="chartPoliticas.labels"
+          [stroke]="chartPoliticas.stroke"
+          [colors]="chartPoliticas.colors"
+          [theme]="chartPoliticas.theme">
+        </apx-chart>
+        <div *ngIf="chartPoliticas.series.length === 0" class="h-[300px] flex items-center justify-center text-neutral-600">
+          Aún no hay trámites registrados.
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="bg-[#141414] border border-purple-500/30 shadow-[0_0_20px_rgba(168,85,247,0.05)] rounded-xl p-6 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-600 to-blue-500"></div>
+      
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-purple-400 font-bold uppercase tracking-wider text-xs flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-purple-500" [class.animate-pulse]="isScanning"></span>
+          Auditoría IA Predictiva (Jarvis)
+        </h3>
+        <button (click)="runJarvisAudit()" [disabled]="isScanning" 
+                class="bg-purple-600/20 hover:bg-purple-600/40 border border-purple-500/50 text-purple-300 text-xs px-4 py-2 rounded-lg transition-all duration-300 flex items-center gap-2">
+          <span *ngIf="!isScanning">Escanear Historial</span>
+          <span *ngIf="isScanning">Analizando tensores...</span>
+        </button>
+      </div>
+      
+      <div *ngIf="isScanning" class="mt-4 flex items-center gap-3 text-purple-400 italic text-sm">
+        <div class="loader"></div> <span>Jarvis está procesando los tensores de rendimiento...</span>
+      </div>
+
+      <div *ngIf="jarvisData" class="mt-6 space-y-6 animate-fade-in">
+  
+      <div class="p-4 bg-emerald-500/10 border-l-4 border-emerald-500">
+        <p class="text-xs font-black text-emerald-500 uppercase">Estado del Sistema</p>
+        <p class="text-sm text-neutral-200 italic">
+          "{{ jarvisData?.analisis_rendimiento?.estado_sistema }}"
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 bg-red-500/10 border border-red-500/30 rounded-lg">
+          <h4 class="text-red-400 text-xs font-bold uppercase mb-2">Cuello de Botella</h4>
+          <p class="text-sm text-neutral-300">
+            {{ jarvisData?.analisis_rendimiento?.cuello_de_botella }}
+          </p>
+        </div>
+
+        <div class="p-4 bg-blue-500/10 border border-blue-500/30 rounded-lg">
+          <h4 class="text-blue-400 text-xs font-bold uppercase mb-2">Reconocimiento</h4>
+          <p class="text-sm text-neutral-300">
+            {{ jarvisData?.analisis_rendimiento?.reconocimiento }}
+          </p>
+        </div>
+      </div>
+
+      <div class="p-4 bg-[#1a1a1a] border border-neutral-800 rounded-lg">
+        <h4 class="text-purple-400 text-xs font-bold uppercase mb-3">Sugerencias</h4>
+        <ul class="space-y-2">
+          <li *ngFor="let sugerencia of jarvisData?.analisis_rendimiento?.sugerencias_mejora" 
+              class="text-sm text-neutral-400">
+            • {{ sugerencia }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,141 @@
+services:  
+
+#  postgres_db:
+#    image: postgres:15-alpine
+#    container_name: parcial_postgres
+#    restart: always
+#    environment:
+#      POSTGRES_USER: puma_user
+#      POSTGRES_PASSWORD: puma_password
+#      POSTGRES_DB: parcial_workflow
+#    ports:
+#      - "5432:5432"
+#    volumes:
+#      - postgres_data:/var/lib/postgresql/data
+
+  
+#  mongo_db:
+#    image: mongo:latest
+#    container_name: parcial_mongo
+#    restart: always
+#    ports:
+#      - "27017:27017"
+#    volumes:
+#      - mongo_data:/data/db
+
+  
+  redis_cache:
+    image: redis:alpine
+    container_name: parcial_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - uagrm_network
+
+
+
+  
+  backend-fastapi:
+    build: ./backend-fastApi
+    container_name: parcial_backend-fastapi
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend-fastApi/.env_docker
+    volumes:
+      - ./backend-fastApi:/app
+#    depends_on:
+#      - mongo_db
+    networks:
+      - uagrm_network
+
+
+
+
+  backend-spring:
+    build: 
+      context: ./backend-sprint
+      dockerfile: Dockerfile
+    container_name: uagrm_backend
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./backend-sprint/.env_docker
+    volumes:
+      - ./backend-sprint:/app     
+      - ~/.m2:/root/.m2           
+    command: ./mvnw spring-boot:run
+#    depends_on:
+#      - mongo_db
+    networks:
+      - uagrm_network
+
+
+
+
+#  frontend:
+#    build:
+#      context: ./frontend-angular
+#      dockerfile: Dockerfile
+#    container_name: uagrm_frontend
+#    ports:
+#      - "4200:4200"
+#    env_file:
+#      - ./frontend-angular/.env
+#    volumes:
+#      - ./frontend-angular:/app  
+#      - /app/node_modules        
+#    command: npm start -- --host 0.0.0.0 --poll 2000 
+#    depends_on:
+#      - backend-spring
+#      - backend-fastapi
+
+
+  workflow-onlyoffice-server:
+    image: onlyoffice/documentserver:latest
+    container_name: uagrm-onlyoffice-server
+    restart: always
+    ports:
+      - "8001:80"
+    environment:
+      - JWT_ENABLED=true
+      - JWT_SECRET=ClaveSecretaParaElEditorDocumentalOnlyOffice
+      - JWT_HEADER=Authorization
+
+      - ALLOW_PRIVATE_IP_ADDRESS=true
+      - WOPI_ENABLED=false
+    volumes:
+      - onlyoffice_data:/var/log/onlyoffice
+      - onlyoffice_cache:/var/lib/onlyoffice/documentserver/App_Data/cache/files
+    networks:
+      - uagrm_network
+
+
+  # Frontend React
+#  frontend:
+#    build: 
+#      context: ./frontend
+#      args:
+#        - VITE_API_URL=${VITE_API_URL:-http://localhost:8000/api}
+#    container_name: parcial_frontend
+#    ports:
+#      - "5173:5173"
+#    environment:
+#      - VITE_API_URL=http://localhost:8000/api
+#      - CHOKIDAR_USEPOLLING=true
+#    volumes:
+#      - ./frontend:/app
+#      - /app/node_modules
+#    depends_on:
+#      - backend
+
+volumes:
+#  postgres_data:
+  onlyoffice_data:
+  onlyoffice_cache:
+  mongo_data:
+
+networks:
+  uagrm_network:
+    driver: bridge
+
