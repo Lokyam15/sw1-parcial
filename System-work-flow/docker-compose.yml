@@ -14,14 +14,16 @@ services:
 #      - postgres_data:/var/lib/postgresql/data
 
   
-#  mongo_db:
-#    image: mongo:latest
-#    container_name: parcial_mongo
-#    restart: always
-#    ports:
-#      - "27017:27017"
-#    volumes:
-#      - mongo_data:/data/db
+  mongo_db:
+    image: mongo:latest
+    container_name: parcial_mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - uagrm_network
 
   
   redis_cache:
@@ -44,8 +46,8 @@ services:
       - ./backend-fastApi/.env_docker
     volumes:
       - ./backend-fastApi:/app
-#    depends_on:
-#      - mongo_db
+    depends_on:
+      - mongo_db
     networks:
       - uagrm_network
 
@@ -64,31 +66,31 @@ services:
     volumes:
       - ./backend-sprint:/app     
       - ~/.m2:/root/.m2           
-    command: ./mvnw spring-boot:run
-#    depends_on:
-#      - mongo_db
+    command: java -jar target/backend-sprint-0.0.1-SNAPSHOT.jar
+    depends_on:
+      - mongo_db
     networks:
       - uagrm_network
 
 
 
 
-#  frontend:
-#    build:
-#      context: ./frontend-angular
-#      dockerfile: Dockerfile
-#    container_name: uagrm_frontend
-#    ports:
-#      - "4200:4200"
-#    env_file:
-#      - ./frontend-angular/.env
-#    volumes:
-#      - ./frontend-angular:/app  
-#      - /app/node_modules        
-#    command: npm start -- --host 0.0.0.0 --poll 2000 
-#    depends_on:
-#      - backend-spring
-#      - backend-fastapi
+  frontend:
+   build:
+     context: ./frontend-angular
+     dockerfile: Dockerfile
+   container_name: uagrm_frontend
+   ports:
+     - "4200:4200"
+   env_file:
+     - ./frontend-angular/.env
+   volumes:
+     - ./frontend-angular:/app  
+     - /app/node_modules        
+   command: npm start -- --host 0.0.0.0 --poll 2000 
+   depends_on:
+     - backend-spring
+     - backend-fastapi
 
 
   workflow-onlyoffice-server:
