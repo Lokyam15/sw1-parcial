@@ -29,7 +29,7 @@ public class BackendSprintApplication {
             System.out.println("🔍 DB DESDE EL FACTORY: " + dbFactory.getMongoDatabase().getName());
             System.out.println("✅ OPERACIÓN DE PRUEBA REALIZADA");
 
-            Role adminRole = roleRepo.findByName("Root").orElseGet(() -> {
+            Role adminRole = roleRepo.findFirstByName("Root").orElseGet(() -> {
                 Role newRole = new Role();
                 newRole.setName("Root");
                 return roleRepo.save(newRole);

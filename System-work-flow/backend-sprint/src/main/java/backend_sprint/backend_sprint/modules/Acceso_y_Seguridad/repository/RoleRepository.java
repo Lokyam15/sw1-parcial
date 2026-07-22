@@ -6,6 +6,7 @@ import backend_sprint.backend_sprint.modules.Acceso_y_Seguridad.model.Role;
 
 public interface RoleRepository extends MongoRepository<Role, String> {
     Optional<Role> findByName(String name);
+    Optional<Role> findFirstByName(String name);
 
     boolean existsByName(String name);
 }
