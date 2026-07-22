@@ -5,7 +5,7 @@ import { InstanceService } from '../perfilEfimero/service/instance.service';
 import { DynamicField, DynamicModalTaskComponent, ModalConfig } from '../../../ui/components/modal/dynamic-modal-task.component';
 import { Subscription } from 'rxjs';
 import Swal from 'sweetalert2';
-import { environment } from '../../../../environments/environment.prod';
+import { environment } from '../../../../environments/environment';
 import { S3StorageService } from '../service_global/s3-storage.service';
 
 
@@ -240,10 +240,9 @@ export class InboxComponent implements OnInit, OnDestroy {
                     this.showToast('Error', 'No se pudo completar la tarea en el servidor.');
                 }
             });
-        } catch (error) {
-            this.isSubmitting = false;
-            console.error("❌ Fallo en la subida a Cloudinary:", error);
-            alert('Hubo un error al subir los archivos. Intenta de nuevo.');
+        } catch (error: any) {
+            console.error('❌ Error capturado en subida:', error);
+            alert('Hubo un error al subir los archivos:\n' + (error?.message || error));
         }
     }
 

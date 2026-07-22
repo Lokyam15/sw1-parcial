@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { DynamicModalComponent, ModalConfig } from '../../../ui/components/modal/dynamic-modal.component';
 import { ApiService } from '../../proccess/policy/services/api.service';
 import { InstanceService } from './service/instance.service';
-import { environment } from '../../../../environments/environment.prod';
+import { environment } from '../../../../environments/environment';
 import { S3StorageService } from '../service_global/s3-storage.service';
 
 @Component({
@@ -203,11 +203,9 @@ export class ReceptionistComponent implements OnInit {
             });
 
             alert('Trámite enviado a la ventanilla con éxito.');
-        } catch (error) {
-            alert('Hubo un error al subir los archivos. Intenta de nuevo.');
-            // Ocultar el loading...
+        } catch (error: any) {
+            console.error('❌ Error capturado en subida:', error);
+            alert('Hubo un error al subir los archivos:\n' + (error?.message || error));
         }
     }
-
-
 }

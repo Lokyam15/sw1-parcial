@@ -1,11 +1,25 @@
 import os
 import json
+import time
+import itertools
 import google.generativeai as genai
+from google.api_core.exceptions import ResourceExhausted
 
-# Configuración desde el .env
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+# Carga y rotación de claves para multiplicar la cuota gratuita de Google AI Studio
+API_KEYS = [
+    os.getenv("GEMINI_API_KEY"),
+    os.getenv("GEMINI_API_KEY_1"),
+    os.getenv("GEMINI_API_KEY_2"),
+    os.getenv("GEMINI_API_KEY_3"),
+    os.getenv("GEMINI_API_KEY_4")
+]
+API_KEYS = [key for key in API_KEYS if key]
+key_cycle = itertools.cycle(API_KEYS) if API_KEYS else itertools.cycle(["DUMMY_KEY"])
 
-model = genai.GenerativeModel('models/gemini-flash-latest')
+def get_jarvis_model():
+    key = next(key_cycle)
+    genai.configure(api_key=key)
+    return genai.GenerativeModel('models/gemini-flash-latest')
 
 # =====================================================================
 # SYSTEM PROMPT (La personalidad y reglas de Jarvis)
@@ -51,13 +65,13 @@ Para conectar nodos, debes especificar EXACTAMENTE el 'sourcePort' y 'targetPort
 {
   "role": "assistant",
   "content": "Respuesta en texto.",
-  "hasAction": true o false,
+  "hasAction": false,
   "actionPayload": {
-      "tour": "admin_basics" o null,
+      "tour": null,
       "nodes": [
         {
           "id": "temp_1",
-          "type": "action|if|fork|join|start|end|merge",
+          "type": "action",
           "name": "Nombre Tarea",
           "description": "Descripción",
           "config": { "requirements": { "document": true, "photo": false, "video": false, "audio": false } }
@@ -73,45 +87,64 @@ Para conectar nodos, debes especificar EXACTAMENTE el 'sourcePort' y 'targetPort
 
 def jarvis_assistant(user_prompt: str, current_diagram: dict) -> dict:
     """
-    Función principal que procesa la petición y llama a Gemini.
+    Función principal que procesa la petición y llama a Gemini con reintentos para Rate Limit (429).
     """
     print(f"💬 Diagrama: {current_diagram}")
-    try:
-        # Empaquetamos todo el contexto de forma estructurada para el LLM
-        full_prompt = f"""
-        INSTRUCCIONES DEL SISTEMA:
-        {SYSTEM_INSTRUCTION}
-        
-        ESTADO ACTUAL DEL DIAGRAMA DEL USUARIO (JSON):
-        {json.dumps(current_diagram, indent=2)}
-        
-        PREGUNTA O COMANDO DEL USUARIO:
-        "{user_prompt}"
-        """
+    
+    full_prompt = f"""
+    INSTRUCCIONES DEL SISTEMA:
+    {SYSTEM_INSTRUCTION}
+    
+    ESTADO ACTUAL DEL DIAGRAMA DEL USUARIO (JSON):
+    {json.dumps(current_diagram, indent=2)}
+    
+    PREGUNTA O COMANDO DEL USUARIO:
+    "{user_prompt}"
+    """
 
-        # Llamamos a Gemini forzando a que la salida sea estrictamente un JSON
-        response = model.generate_content(
-            full_prompt,
-            generation_config=genai.GenerationConfig(
-                response_mime_type="application/json"
+    # Reintentos probando distintas llaves si ocurre 429 ResourceExhausted
+    max_attempts = len(API_KEYS) if API_KEYS else 1
+    for attempt in range(max_attempts):
+        try:
+            model = get_jarvis_model()
+            response = model.generate_content(
+                full_prompt,
+                generation_config=genai.GenerationConfig(
+                    response_mime_type="application/json",
+                    temperature=0.1
+                )
             )
-        )
-        
-        # Obtenemos el texto y lo convertimos a diccionario Python
-        response_text = response.text
-        gemini_json = json.loads(response_text)
-        
-        return gemini_json
 
-    except Exception as e:
-        print(f"❌ Error interno en jarvis_assitent: {str(e)}")
-        # Si Gemini falla, devolvemos un JSON de error con la misma estructura para no romper Angular
-        return {
-            "role": "assistant",
-            "content": "Ups, mis sistemas de análisis fallaron temporalmente. Intenta reformular tu petición.",
-            "hasAction": False,
-            "actionPayload": None
-        }
+            response_text = response.text.strip()
+            
+            # Limpieza de bloques markdown o texto extra alrededor del JSON
+            start_idx = response_text.find('{')
+            end_idx = response_text.rfind('}')
+            if start_idx != -1 and end_idx != -1:
+                response_text = response_text[start_idx:end_idx + 1]
+
+            gemini_json = json.loads(response_text)
+            return gemini_json
+
+        except ResourceExhausted as re_err:
+            print(f"⚠️ [Rate Limit 429] Llave agotada temporalmente (intento {attempt + 1}/{max_attempts}). Probando siguiente llave...")
+            time.sleep(1)
+            continue
+        except Exception as e:
+            print(f"❌ Error interno en jarvis_assitent: {str(e)}")
+            try:
+                print(f"📄 Respuesta cruda de Gemini que falló: {response.text}")
+            except Exception:
+                pass
+            break
+
+    # Si todas las llaves sufren de límite de cuota o hay error
+    return {
+        "role": "assistant",
+        "content": "Google AI Studio alcanzó el límite gratuito diario de peticiones en tus claves. Espera 30 segundos y vuelve a intentar.",
+        "hasAction": False,
+        "actionPayload": None
+    }
         
         
 def generate_content(prompt: str):

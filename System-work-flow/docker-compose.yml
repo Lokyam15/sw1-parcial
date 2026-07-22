@@ -91,6 +91,8 @@ services:
    depends_on:
      - backend-spring
      - backend-fastapi
+   networks:
+     - uagrm_network
 
 
   workflow-onlyoffice-server:

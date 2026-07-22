@@ -1,5 +1,6 @@
 import os
 import json
+import time
 import google.generativeai as genai
 from fastapi import HTTPException
 import joblib
@@ -7,6 +8,7 @@ import itertools
 
 
 API_KEYS = [
+    os.getenv("GEMINI_API_KEY"),
     os.getenv("GEMINI_API_KEY_1"),
     os.getenv("GEMINI_API_KEY_2"),
     os.getenv("GEMINI_API_KEY_3"),
@@ -65,14 +67,6 @@ class NLPAgentService:
     
     @staticmethod
     def classify_intent_with_gemini(user_input: str, available_policies: list) -> dict:
-        global CURRENT_MODEL
-        
-        if CURRENT_MODEL is None:
-            raise HTTPException(
-                status_code=500, 
-                detail="Error de configuración: No hay modelos de Gemini disponibles (API Keys agotadas o no configuradas)."
-            )
-
         # --- PRINTS DE DEBUGGING: ENTRADA AL SERVICIO ---
         print("\n" + "=================== INICIO SERVICIO IA ===================")
         print(f"📥 Prompt a procesar: '{user_input}'")
@@ -113,49 +107,48 @@ class NLPAgentService:
         }}
         """
 
-        try:
-            # Consumo estructurado reutilizando el modelo configurado globalmente
-            response = CURRENT_MODEL.generate_content(
-                prompt, 
-                generation_config={"response_mime_type": "application/json"}
-            )
-            
-            print("🤖 Inferencia cruda de Gemini recuperada con éxito.")
-            decision_json = json.loads(response.text)
-            
-            print("✅ JSON del Agente procesado sin anomalías.")
-            print(f"📊 Decisión final del Agente: {decision_json}")
-            print("==================== FIN SERVICIO IA ====================\n")
-            return decision_json
+        # Reintentos dinámicos rotando entre todas las claves si ocurre un error 429
+        max_attempts = len(API_KEYS) if API_KEYS else 1
+        for attempt in range(max_attempts):
+            try:
+                model = get_next_model()
+                if not model:
+                    break
 
-        except Exception as e:
-            # Lógica de rotación dinámica de API Keys
-            if "429" in str(e):
-                print("⚠️ Cuota agotada en Ventanilla Inteligente. Rotando clave de API...")
-                CURRENT_MODEL = get_next_model()
-                
-                if CURRENT_MODEL is not None:
-                    print("🔄 Reintentando con nueva clave de API...")
-                    # Reintento único con la nueva clave
-                    response = CURRENT_MODEL.generate_content(
-                        prompt, 
-                        generation_config={"response_mime_type": "application/json"}
-                    )
-                    decision_json = json.loads(response.text)
-                    print("✅ JSON procesado exitosamente tras rotación de clave.")
-                    return decision_json
-                else:
-                    raise HTTPException(
-                        status_code=500, 
-                        detail="Todas las cuotas de API Keys están agotadas."
-                    )
-            else:
-                print(f"❌ ERROR CRÍTICO EN SERVICIO IA: {str(e)}")
-                print("============= FIN SERVICIO IA CON ERRORES =============\n")
-                raise HTTPException(
-                    status_code=500, 
-                    detail=f"Error en el procesamiento del Agente NLP: {str(e)}"
+                response = model.generate_content(
+                    prompt, 
+                    generation_config={"response_mime_type": "application/json"}
                 )
+
+                response_text = response.text.strip()
+                start_idx = response_text.find('{')
+                end_idx = response_text.rfind('}')
+                if start_idx != -1 and end_idx != -1:
+                    response_text = response_text[start_idx:end_idx + 1]
+
+                decision_json = json.loads(response_text)
+                print("✅ JSON del Agente procesado sin anomalías.")
+                print(f"📊 Decisión final del Agente: {decision_json}")
+                print("==================== FIN SERVICIO IA ====================\n")
+                return decision_json
+
+            except Exception as e:
+                if "429" in str(e) or "ResourceExhausted" in str(e):
+                    print(f"⚠️ [Ventanilla 429] Cuota temporal agotada en intento {attempt + 1}/{max_attempts}. Probando siguiente llave...")
+                    time.sleep(1)
+                    continue
+                else:
+                    print(f"❌ ERROR CRÍTICO EN SERVICIO IA: {str(e)}")
+                    break
+
+        print("============= FIN SERVICIO IA CON FALLBACK =============")
+        # Fallback controlado para no romper Angular con un HTTP 500
+        return {
+            "id": "DESCONOCIDO",
+            "policy_name": "DESCONOCIDO",
+            "confidence_score": 0.0,
+            "justification": "La cuota gratuita de Gemini alcanzó el límite temporal por minuto. Selecciona la política manualmente del desplegable o reintenta en unos segundos."
+        }
             
             
             

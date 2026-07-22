@@ -414,10 +414,18 @@
         </div>
       </div>
 
-      <div class="p-6 border-t border-[#262626] bg-[#0a0a0a]">
+      <div class="p-6 border-t border-[#262626] bg-[#0a0a0a] flex flex-col gap-3">
         <button (click)="applyProperties()"
-          class="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-black text-[10px] uppercase tracking-[2px] py-4 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+          class="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-black text-[10px] uppercase tracking-[2px] py-3.5 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)]">
           Aplicar Cambios
+        </button>
+        <button *ngIf="propertiesForm?.id !== 'GLOBAL_POLICY'" (click)="deleteSelectedNode()"
+          class="w-full bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 font-bold text-[10px] uppercase tracking-[1.5px] py-3 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          Eliminar Componente
         </button>
       </div>
     </div>

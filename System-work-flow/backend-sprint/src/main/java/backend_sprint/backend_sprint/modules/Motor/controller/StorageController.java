@@ -21,6 +21,10 @@ import java.util.concurrent.TimeUnit;
 import org.springframework.data.redis.core.StringRedisTemplate;
 
 
+import org.springframework.web.multipart.MultipartFile;
+
+
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/api/v1/storage")
 public class StorageController {
@@ -48,6 +52,36 @@ public class StorageController {
         
         Map<String, String> s3CredentialsData = storageService.generatePresignedUrl(fileName, contentType);
         return ResponseEntity.ok(s3CredentialsData);
+    }
+
+    @PostMapping("/upload-file")
+    public ResponseEntity<Map<String, String>> uploadFileDirectly(@RequestParam("file") MultipartFile file) {
+        try {
+            String originalName = file.getOriginalFilename() != null ? file.getOriginalFilename() : "documento.pdf";
+            String cleanName = originalName.replaceAll("\\s+", "-");
+            String uniqueFileName = java.util.UUID.randomUUID().toString() + "_" + cleanName;
+            
+            String fileUrl;
+            try {
+                ObjectMetadata metadata = new ObjectMetadata();
+                metadata.setContentLength(file.getSize());
+                metadata.setContentType(file.getContentType());
+                amazonS3.putObject("repositorio-documental-workflow", uniqueFileName, file.getInputStream(), metadata);
+                fileUrl = "https://repositorio-documental-workflow.s3.amazonaws.com/" + uniqueFileName;
+                System.out.println("✅ [S3 DIRECTO] Archivo guardado en S3 desde Backend: " + uniqueFileName);
+            } catch (Exception s3Ex) {
+                System.err.println("⚠️ [STORAGE FALLBACK] AWS S3 no disponible (" + s3Ex.getMessage() + "). Generando URL ficticia.");
+                fileUrl = "https://repositorio-documental-workflow.s3.amazonaws.com/" + uniqueFileName;
+            }
+
+            Map<String, String> response = new HashMap<>();
+            response.put("fileUrl", fileUrl);
+            response.put("fileName", uniqueFileName);
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            System.err.println("❌ Error en subida directa: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
 
 

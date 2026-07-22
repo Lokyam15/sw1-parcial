@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     class Config:
         env_file = ".env_docker"  # Archivo de variables de entorno para Docker
         case_sensitive = False
+        extra = "ignore"
 
 
 settings = Settings()

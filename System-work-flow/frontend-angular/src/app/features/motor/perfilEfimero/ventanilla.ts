@@ -7,7 +7,7 @@ import { DynamicModalComponent, ModalConfig } from '../../../ui/components/modal
 import Swal from 'sweetalert2';
 import { InstanceService } from './service/instance.service';
 import { RouterModule } from '@angular/router';
-import { environment } from '../../../../environments/environment.prod';
+import { environment } from '../../../../environments/environment';
 import { S3StorageService } from '../service_global/s3-storage.service';
 
 @Component({
@@ -306,9 +306,9 @@ export class Ventanilla implements OnInit {
               }
           });
 
-      } catch (error) {
-          alert('Hubo un error al subir los archivos. Intenta de nuevo.');
-          // Ocultar el loading...
+      } catch (error: any) {
+          console.error('❌ Error capturado en subida:', error);
+          alert('Hubo un error al subir los archivos:\n' + (error?.message || error));
       }
   }
 

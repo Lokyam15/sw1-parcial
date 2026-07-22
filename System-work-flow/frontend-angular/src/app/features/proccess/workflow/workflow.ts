@@ -797,10 +797,25 @@ startVisualTour(tourType: string) {
       const model = elementView.model;
       if (model.get('isLane')) return; // No permitimos borrar el departamento así de fácil
 
+      const nodeType = model.get('nodeType');
+      
+      // Ajuste de offset según la geometría del nodo (para rombos de decisión se ubica en la punta superior)
+      let xPos: string | number = '100%';
+      let yPos: string | number = 0;
+      let offsetX = -12;
+      let offsetY = 12;
+
+      if (nodeType === 'decision' || nodeType === 'if') {
+        xPos = '50%';
+        yPos = '0%';
+        offsetX = 0;
+        offsetY = 12; // Queda 100% dentro del área interactiva del rombo
+      }
+
       const removeButton = new joint.elementTools.Remove({
-        x: '100%', // Posición X (esquina derecha)
-        y: 0,      // Posición Y (esquina superior)
-        offset: { x: -12, y: 12 }, // Ajuste fino para que sobresalga un poco
+        x: xPos,
+        y: yPos,
+        offset: { x: offsetX, y: offsetY },
         markup: [{
           tagName: 'circle',
           selector: 'button',
@@ -991,12 +1006,27 @@ startVisualTour(tourType: string) {
   }
 
   closePropertiesPanel() {
-    // 🚀 NUEVO: Desbloqueamos el nodo al cerrar el panel
     if (this.selectedElement) {
-      this.wsService.send({ type: 'node_unlock', nodeId: this.selectedElement.id as string, user: this.userName });
+      const id = this.selectedElement.id as string;
+      this.wsService.send({ type: 'node_unlock', nodeId: id, user: this.userName });
     }
     this.selectedElement = null;
     this.propertiesForm = null;
+    this.cdr.detectChanges();
+  }
+
+  deleteSelectedNode() {
+    if (!this.selectedElement) return;
+
+    const id = this.selectedElement.id as string;
+    this.selectedElement.remove();
+    this.selectedElement = null;
+    this.propertiesForm = null;
+
+    if (this.wsService.isConnected()) {
+      this.wsService.send({ type: 'node_unlock', nodeId: id, user: this.userName });
+      this.wsService.send({ type: 'node_deleted', nodeId: id, user: this.userName });
+    }
     this.cdr.detectChanges();
   }
 
@@ -1398,9 +1428,10 @@ startVisualTour(tourType: string) {
       error: (err) => {
         this.isAiTyping = false;
         console.error("Error de conexión con Jarvis:", err);
+        const currentUser = localStorage.getItem('user') || 'usuario';
         this.chatMessages.push({ 
           role: 'assistant', 
-          content: 'Lo siento, Elías. Perdí la conexión con el núcleo de procesamiento.' 
+          content: `Lo siento, ${currentUser}. Perdí la conexión con el núcleo de procesamiento.` 
         });
         this.cdr.detectChanges();
       }
