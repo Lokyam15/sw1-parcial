@@ -5,7 +5,7 @@ class ApiService {
   // ⚠️ ATENCIÓN: Si usas el emulador de Android, localhost no funciona.
   // Debes usar 10.0.2.2. Si usas iOS o Web, deja localhost.
   //static const String baseUrl = 'http://192.168.1.41:8080/api/profiles';
-  static const String baseUrl = 'http://54.158.35.188:8080/api/profiles';
+  static const String baseUrl = 'http://35.153.73.178:8080/api/profiles';
 
   Future<Map<String, dynamic>> loginConToken(String token) async {
     try {
