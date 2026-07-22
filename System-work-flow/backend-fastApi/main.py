@@ -35,10 +35,10 @@ origins = [
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=["*"],
     allow_credentials=True,
-    allow_methods=["*"], # Permite GET, POST, PUT, DELETE, etc.
-    allow_headers=["*"], # Permite todos los headers (incluyendo Authorization)
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
